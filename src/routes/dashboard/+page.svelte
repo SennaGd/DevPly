@@ -69,7 +69,6 @@
 		{status}{id}
 	{/each}
 
-	<!--
 	<form onsubmit={handleCreateProject}>
 		<input bind:value={title} required type="text"/><br/>
 		<input bind:value={desc} required type="text"/><br/>
@@ -77,7 +76,7 @@
 		<input type="submit"/>
 
 	</form>
-	-->
+
 	<br/><br/>
 	<h1>Projects</h1>
 	{#if projectData?.message}

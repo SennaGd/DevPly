@@ -33,9 +33,11 @@
 
 project name: {project[1]}
 
+<div>Requirements</div><br/>
+
+
 
 <br/><br/>
-<!-- 
 <form onsubmit={createRequirement}>
 	<label>
 		Requirement Title<br/>
@@ -49,4 +51,3 @@ project name: {project[1]}
 
 	<input type="submit"/>
 </form>
--->

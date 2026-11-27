@@ -31,3 +31,4 @@ from .routers.projects import router as projectsRouter
 from .routers.users import router as userRouter
 from .routers.roles import router as roleRouter
 from .routers.invites import router as inviteRouter
+from .routers.requirements import router as requirementRouter
