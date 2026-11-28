@@ -42,7 +42,7 @@ async def create_invite(
 
 	# must be logged in
 	if not access_token:
-		return { "message":"not logged in" }
+		raise HTTPException(401, "not logged in")
 
 	# check if user is already invited to project
 	check = cur.execute(
@@ -75,6 +75,7 @@ async def create_invite(
 class changeRequest(BaseModel):
 	invite_id: int
 	state: int
+
 @router.post("/change/state")
 async def change_invite_state(data: changeRequest, access_token: str | None = Cookie(None)):
 	conn = connect_db()
@@ -93,7 +94,7 @@ async def change_invite_state(data: changeRequest, access_token: str | None = Co
 	).fetchall()	
 
 	if len(inviteReq) < 0:
-		return {"message":"invalid request"} # user was not invited
+		raise HTTPException(401, "invalid request") # user was not invited
 	
 	if data.state== 0:
 		status = "awaiting"
@@ -102,8 +103,7 @@ async def change_invite_state(data: changeRequest, access_token: str | None = Co
 	elif data.state == 2:
 		status = "declined"
 	else:
-		return {"message":"invalid state"}
-
+		raise HTTPException(404, "invalid state")
 	cur.execute(
 		f"UPDATE invites SET status = '{status}' WHERE id = ?", (data.invite_id,)
 	)

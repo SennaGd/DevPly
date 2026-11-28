@@ -29,3 +29,4 @@ from .dataclasses.auth_classes import (
 
 from .dataclasses.requirements_classes import *
 from .dataclasses.tests_classes import *
+from .dataclasses.items import *
