@@ -4,7 +4,7 @@ router = APIRouter(prefix="/requirements", tags=["Requirements"])
 
 
 class ProjectRequest(BaseModel):
-	projectId: int
+	project_id: int
 
 @router.post("/get/all")
 async def get_all_requirements(data: ProjectRequest , access_token: str | None = Cookie(None)):
@@ -14,8 +14,8 @@ async def get_all_requirements(data: ProjectRequest , access_token: str | None =
 	if not access_token:
 		raise HTTPException(401, "Not logged in")
 
-	if not data.projectId:	
-		raise HTTPException(404, "Invalid projectId")
+	if not data.project_id:	
+		raise HTTPException(404, "Invalid project_id")
 
 	try:
 		payload = decode_payload(access_token)
@@ -25,14 +25,14 @@ async def get_all_requirements(data: ProjectRequest , access_token: str | None =
 		
 		project_creator = cur.execute(
 			"SELECT * FROM projects WHERE creator_id = ? AND id = ?",
-			(payload["uid"], data.projectId,)
+			(payload["uid"], data.project_id,)
 		).fetchone()
 
 		print(project_creator)
 		if project_creator:
 			requirements = cur.execute(
 					"SELECT * FROM requirements WHERE project_id = ?",
-					(data.projectId,)
+					(data.project_id,)
 			).fetchall()
 			if requirements:
 				return {"message":requirements}
@@ -47,14 +47,14 @@ async def get_all_requirements(data: ProjectRequest , access_token: str | None =
 
 		validated = False
 		for invite in invites:
-			projectId = invite[2]
+			project_id = invite[2]
 
 			project = cur.execute(
 				"SELECT * FROM projects WHERE id = ?",
-				(projectId,)
+				(project_id,)
 			).fetchone()
 
-			if projectId == project[0]:
+			if project_id == project[0]:
 				validated = True
 				break # success
 		print(validated)			
@@ -62,7 +62,7 @@ async def get_all_requirements(data: ProjectRequest , access_token: str | None =
 		# all requirements
 		requirements = cur.execute(
 			"SELECT * FROM requirements WHERE project_id = ?",
-			(data.projectId,)
+			(data.project_id,)
 		).fetchall()
 
 		return {"message":requirements}	
