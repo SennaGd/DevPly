@@ -1,7 +1,7 @@
 <script lang="ts">
+    import { fetch_request } from "#lib/core/fetch.js";
 	import { fetchProject } from "#lib/utils/projects/fetch_project.ts"
     import { onMount } from "svelte";
-	import {fetch_request } from "#lib/core/fetch"
 
 	let title = $state("")
 	let description= $state("")
@@ -10,16 +10,19 @@
 	let project_id = $state("")	
 	let project = $state([])
 
-	console.log(data.projectId)
 
 	if ( data.projectId ) {
 		project_id = data.projectId
 	}
 		
 	onMount(async () => { 
-		project = await fetchProject({project_id:project_id})
-
-
+		let data= await fetchProject({"project_id":project_id})
+		if (!data) {
+			console.log("project could not be fetched")	
+		} else {
+			project = data.message
+		}
+		console.log("project",project)
 	} )
 
 	async function createRequirement()	{
@@ -28,7 +31,7 @@
 </script>
 
 
-jk
+project name: {project[1]}
 
 
 <br/><br/>

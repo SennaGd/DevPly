@@ -20,10 +20,10 @@
 	let projectData = $state<ProjectsResponse|null>(null)
 	async function handleFetchProjects(event?: SubmitEvent) {
 		if ( event ) { event.preventDefault() } 
-
 		const res = await getProjects()
 		if (res != null && res.ok) {
 			projectData = await res.json()
+			console.log(projectData)
 		}
 	}
 
@@ -77,7 +77,8 @@
 		<input type="submit"/>
 
 	</form>
-	<br/>
+	-->
+	<br/><br/>
 	<h1>Projects</h1>
 	{#if projectData?.message}
 		{#each projectData.message as [id, title, description, creator_id, created_time] (id)}
@@ -89,6 +90,5 @@
 		</div>
 	{/each}
 {/if}
--->	
 </div>
 

@@ -8,8 +8,7 @@ export async function fetchProject(payload: ProjectPayload) {
 	try {
 		const res = await fetch_request("/projects/get/one", "POST", true , {"project_id":"1"})
 		const data = await res.json()
-
-		console.log("data", data.message)
+		return data
 	} catch(err) {
 		console.log(err)
 	}

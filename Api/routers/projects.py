@@ -41,9 +41,11 @@ async def fetch_one_project(project: FetchProjectRequest, access_token: str | No
 		userId = payload["uid"]
 		if project.project_id != None:
 			project_id = project.project_id
-		project = cur.execute("""
-			SELECT * FROM projects WHERE id = ? and creator_id = ?; 
-		""", (project.project_id, userId)).fetchone()
+
+		project = cur.execute(
+			"SELECT * FROM projects WHERE id = ?", 
+			(project.project_id)
+		).fetchone()
 		
 		if project == "None":
 			return {"message":"No access"}
@@ -57,7 +59,7 @@ async def fetch_one_project(project: FetchProjectRequest, access_token: str | No
 		raise HTTPException(401, "Invalid token")
 
 # returns list[dict(id, user_id, project_id, status, time)]
-@router.get("fetch/get/all")
+@router.get("/get/all")
 async def fetch_user_projects(access_token: str | None = Cookie(None)):
 	conn = connect_db()
 	cur = conn.cursor()
