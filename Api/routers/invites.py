@@ -65,3 +65,49 @@ async def create_invite(
 
 	return {"message":"invited user"}
 	
+
+
+# given state is either 0, 1, 2
+# 0 = awaiting
+# 1 = accepted
+# 2 = declined
+
+class changeRequest(BaseModel):
+	invite_id: int
+	state: int
+@router.post("/change/state")
+async def change_invite_state(data: changeRequest, access_token: str | None = Cookie(None)):
+	conn = connect_db()
+	cur = conn.cursor()
+
+	if not access_token:
+		raise HTTPException(401, "Not logged in")
+	
+	# check if invite exists on users account
+	payload = decode_payload(access_token)
+	if not payload:
+		raise HTTPException(401, "Invalid cookie")
+
+	inviteReq = cur.execute(
+		"SELECT * FROM invites WHERE user_id = ?", (payload["uid"])
+	).fetchall()	
+
+	if len(inviteReq) < 0:
+		return {"message":"invalid request"} # user was not invited
+	
+	if data.state== 0:
+		status = "awaiting"
+	elif data.state == 1:
+		status = "accepted"
+	elif data.state == 2:
+		status = "declined"
+	else:
+		return {"message":"invalid state"}
+
+	cur.execute(
+		f"UPDATE invites SET status = '{status}' WHERE id = ?", (data.invite_id,)
+	)
+	conn.commit()
+	cur.close()
+
+	return {"message":"success"}

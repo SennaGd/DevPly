@@ -66,7 +66,7 @@
 	<h1>invites</h1>
 	{#each invites as [id, user_id, project_id, status, joined_at] (id)}	
 		
-		{status}
+		{status}{id}
 	{/each}
 
 	<!--
