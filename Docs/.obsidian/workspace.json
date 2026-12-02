@@ -59,12 +59,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "(C.1) Technisch Ontwerp - DevPly.md",
+                "file": "Gespreksverslagen/02_12_26_Gespreksverslag_Imholz.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "(C.1) Technisch Ontwerp - DevPly"
+              "title": "02_12_26_Gespreksverslag_Imholz"
             }
           },
           {
@@ -251,13 +251,14 @@
   },
   "active": "1583a2633ccce55b",
   "lastOpenFiles": [
-    "(B.1) Functioneel Ontwerp - DevPly.md",
-    "(C.1) Technisch Ontwerp - DevPly.md",
-    "(D.1) Testplan - DevPly.md",
-    "Gespreksverslagen/11_11_26_Gespreksverslag_Imholz.md",
-    "Gespreksverslagen/23_11_26_Gespreksverslag_Imholz.md",
     "Gespreksverslagen/04_11_26_Gespreksverslag_Imholz.md",
+    "Gespreksverslagen/02_12_26_Gespreksverslag_Imholz.md",
+    "Gespreksverslagen/23_11_26_Gespreksverslag_Imholz.md",
+    "Gespreksverslagen/11_11_26_Gespreksverslag_Imholz.md",
     "Gespreksverslagen/Gespreksverslag Template 1.md",
+    "(C.1) Technisch Ontwerp - DevPly.md",
+    "(B.1) Functioneel Ontwerp - DevPly.md",
+    "(D.1) Testplan - DevPly.md",
     "Images/System architecture.png",
     "Images/DevPly_Use_Case.png",
     "Images/Database diagram.png",

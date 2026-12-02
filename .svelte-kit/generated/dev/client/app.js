@@ -6,16 +6,20 @@ export const nodes = [
 	() => import('./nodes/2'),
 	() => import('./nodes/3'),
 	() => import('./nodes/4'),
-	() => import('./nodes/5')
+	() => import('./nodes/5'),
+	() => import('./nodes/6'),
+	() => import('./nodes/7')
 ];
 
 export const server_loads = [];
 
 export const dictionary = {
 		"/": [2],
-		"/dashboard": [3],
-		"/project": [4],
-		"/project/[id]": [5]
+		"/auth/login": [3],
+		"/auth/register": [4],
+		"/dashboard": [5],
+		"/project": [6],
+		"/project/[id]": [7]
 	};
 
 export const hooks = {
