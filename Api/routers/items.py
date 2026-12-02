@@ -6,6 +6,12 @@ router = APIRouter(prefix="/items", tags=["Items"])
 async def create_item(data: CreateItemRequest, access_token: str | None = Cookie(None)):
 	conn = connect_db()
 	cur = conn.cursor()
+	print("data", data)
+
+	if data.table == "tests":
+		linkedRow = "task_id"
+	else:
+		linkedRow = "requirement_id"
 
 	if not access_token:
 		raise HTTPException(401, "not logged in")
@@ -22,11 +28,13 @@ async def create_item(data: CreateItemRequest, access_token: str | None = Cookie
 			print(res)
 		else:
 			res = cur.execute(
-				f"INSERT INTO {data.table} (requirement_id, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
+				f"INSERT INTO {data.table} ({linkedRow}, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
 				(data.requirement_id, data.project_id, data.title, 
 				 data.description, data.status,)
 			)			
 			print(res)
+
+		# save changes
 		conn.commit()
 		cur.close()
 	except jwt.ExpiredSignatureError:
@@ -35,25 +43,68 @@ async def create_item(data: CreateItemRequest, access_token: str | None = Cookie
 	except jwt.InvalidTokenError:
 		raise HTTPException(401, "Invalid token")
 
+
+
+
 @router.post("/get/all")
-async def get_items(data: GetItemRequest, access_token: str | None = Cookie(None)):
+async def get_all_requirements(data: GetItemRequest, access_token: str | None = Cookie(None)):
 	conn = connect_db()
 	cur = conn.cursor()
 
 	if not access_token:
-		raise HTTPException(401, "not logged in")
+		raise HTTPException(401, "Not logged in")
+
+	if not data.project_id:	
+		raise HTTPException(404, "Invalid project_id")
 
 	try:
-		items = cur.execute(
-			f"SELECT * FROM {data.table} WHERE project_id = ?",
-			(data.project_id,)
-			
+		payload = decode_payload(access_token)
+
+		if len(payload) < 0:
+			raise HTTPException(401, "Invalid cookie")
+		
+		project_creator = cur.execute(
+			"SELECT * FROM projects WHERE creator_id = ? AND id = ?",
+			(payload["uid"], data.project_id,)
+		).fetchone()
+
+		# check if user is creator
+		if project_creator:
+			items = cur.execute(
+					f"SELECT * FROM projects WHERE project_id = ?",
+					(data.project_id,)).fetchall()
+			if items:
+				return {"message":items}
+			else:
+				return {"message":[]} # return empty
+		
+		# check if user is in project
+		invites = cur.execute(
+			"SELECT * FROM invites WHERE user_id = ?",
+			(payload["uid"],)
 		).fetchall()
 
-		if len(items) < 0:
-			raise HTTPException(401, "no items retrieved")
+		validated = False
+		for invite in invites:
+			project_id = invite[2]
 
-		return {"message":items}
+			project = cur.execute(
+				"SELECT * FROM projects WHERE id = ?",
+				(project_id,)
+			).fetchone()
+
+			if project_id == project[0]:
+				validated = True
+				break # success
+		print(validated)			
+
+		# all requirements
+		requirements = cur.execute(
+			f"SELECT * FROM {data.table} WHERE project_id = ?",
+			(data.project_id,)
+		).fetchall()
+
+		return {"message":requirements}	
 
 	except jwt.ExpiredSignatureError:
 		raise HTTPException(401, "Session expired, please log in again")

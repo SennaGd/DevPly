@@ -28,7 +28,6 @@ async def get_all_requirements(data: ProjectRequest , access_token: str | None =
 			(payload["uid"], data.project_id,)
 		).fetchone()
 
-		print(project_creator)
 		if project_creator:
 			requirements = cur.execute(
 					"SELECT * FROM requirements WHERE project_id = ?",

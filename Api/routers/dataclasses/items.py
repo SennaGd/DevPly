@@ -9,6 +9,6 @@ class CreateItemRequest(BaseModel):
 	requirement_id:	int	| None	# if table != "requirements" require int
 
 class GetItemRequest(BaseModel):
-	project_id: str				# project [id]
 	table: str					# requirements, tasks or tests
+	project_id: str				# project [id]
 

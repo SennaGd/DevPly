@@ -1,22 +1,25 @@
 <script lang="ts">
-    import { fetch_request } from "#lib/core/fetch.js";
 	import { fetchProject } from "#lib/utils/projects/fetch_project.ts"
-	import { fetchRequirements} from "#lib/utils/projects/fetch_requirements.ts"
-    import { onMount } from "svelte";
+	import { fetchItems } from "#lib/utils/projects/fetch_items.ts"
+    import { createItem } from "#lib/utils/projects/create_items.js";
 
+    import { onMount } from "svelte";
+	import { page } from "$app/state"
+
+	// create item form components
 	let title = $state("")
 	let description= $state("")
+	let requirement_id = $state(0)
 
-	let { data } = $props()
-	let project_id = $state("")	
-	let project = $state([])
+	let project = $state([]) // project info
+	let project_id = $derived(page.params.projectId ?? page.params.id ?? "")
 
+	// project states 
 	let requirements = $state([])
+	let tasks = $state([])
+	let tests = $state([])
 
-	if ( data.projectId ) {
-		project_id = data.projectId
-	}
-		
+	let table = $state("")
 	onMount(async () => { 
 		let data = await fetchProject({"project_id":project_id})
 		if (!data) {
@@ -24,12 +27,24 @@
 		} else {
 			project = data.message
 		}
-		console.log("project",project)
-		requirements = await fetchRequirements({project_id})
-		console.log(requirements[0])
+
+		console.log(project_id)
+		// fetching project requirements
+		requirements = await fetchItems({"table":"requirements", "project_id":project_id})
+		console.log("requirements",requirements)
+
+		// fetching project requirements
+		tasks = await fetchItems({"table":"tasks", "project_id":project_id})
+		console.log("tasks",tasks)
+
+		// fetching project requirements
+		tests = await fetchItems({"table":"tests", "project_id":project_id})
+		console.log("tests",tests)
 	} )
 
-	async function createRequirement()	{
+	async function handleCreateItem()	{
+
+		await createItem({"table":table, "project_id":project_id, "title":title, "description":description, "status":0, "requirement_id":requirement_id})
 		console.log(title, description)	
 	}
 
@@ -42,21 +57,24 @@
 
 project name: {project[1]}
 
-<div>Requirements</div><br/>
+<h1>Requirements</h1><br/>
+
 {#each requirements as requirement}
-	{requirement[2]} 
-	{#if requirement[4] == 0}
-		X<br/>
-	{:else if requirement[4] == 1}
-		V<br/>
-	{/if}
+	<div>{requirement[2]}  </div>
 {/each}
 
-
 <br/><br/>
-<form onsubmit={createRequirement}>
+
+<div>Selected table: {table}</div>
+<form onsubmit={handleCreateItem}>
+	<select name="table" bind:value={table}>
+	  <option value="requirements">Requirement</option>
+	  <option value="tasks">Task</option>
+	  <option value="tests">Test</option>
+	</select>
+	<br/>
 	<label>
-		Requirement Title<br/>
+		{table} Title<br/>
 		<input bind:value={title} required type="text"/>
 	</label><br/>
 	
@@ -64,6 +82,10 @@ project name: {project[1]}
 		Description<br/>
 		<input bind:value={description} required type="text"/>
 	</label><br/>
+	<label>
+		Requirement Id<br/>
+		<input bind:value={requirement_id} required type="text"/>
+	</label><br/>
 
-	<input type="submit"/>
+	<input type="submit" value="Create {table}"/>
 </form>

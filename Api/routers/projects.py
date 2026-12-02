@@ -29,7 +29,7 @@ async def create_project(projectData: ProjectRequest):
 
 
 @router.post("/get/one")
-async def fetch_one_project(project: FetchProjectRequest, access_token: str | None = Cookie(None)):
+async def fetch_one_project(data: FetchProjectRequest, access_token: str | None = Cookie(None)):
 	conn = connect_db()
 	cur = conn.cursor()
 
@@ -39,15 +39,15 @@ async def fetch_one_project(project: FetchProjectRequest, access_token: str | No
 	try:
 		payload = decode_payload(access_token)
 		userId = payload["uid"]
-		if project.project_id != None:
-			project_id = project.project_id
+		if data.project_id != None:
+			project_id = data.project_id
 
 		project = cur.execute(
 			"SELECT * FROM projects WHERE id = ?", 
-			(project.project_id)
+			(data.project_id,)
 		).fetchone()
 		
-		if project == "None":
+		if project == None:
 			return {"message":"No access"}
 		else:
 			return {"message":project}
