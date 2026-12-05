@@ -56,11 +56,6 @@
 			<Item title="TST-01 · Payment token creation" desc="Verify token is created before submit." />
 			<Item title="TST-02 · Error handling" desc="Confirm error states for expired cards." />
 		</ItemBox>
-
-		<ItemBox title="Dependencies">
-			<Item title="DEP-01 · Payment gateway" desc="Blocked by: API keys" />
-			<Item title="DEP-02 · Analytics event" desc="Blocked by: Tracking schema" />
-		</ItemBox>
       </div>
     </div>
   </div>
@@ -188,6 +183,8 @@
   width: 100vw;
   padding-top: 40px;
   padding-bottom: 32px;
+  padding-left: 256px;
+  padding-right: 256px;
   background: white;
   overflow: hidden;
   flex-direction: column;

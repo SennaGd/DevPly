@@ -4,7 +4,8 @@
 	import { getProjects } from "#lib/utils/projects/fetch_projects.ts"
     import { getUser } from '#lib/utils/user/get_user_info.ts';
 	import { fetchInvites } from '#lib/utils/invites/fetch_invites.ts';
-
+    import Projectcard from '#lib/components/projectcard.svelte';
+	
 	interface Project {
 		id: number
 		title: string
@@ -59,141 +60,129 @@
 	}
 </script>
 
-<!-- Project overview -->
 <div id="container">
-	<div class="info-container">
-		<h1 class="info-title">Projects</h1>	
-		<p class="info-description">Open, compare, and create project workspaces</p>
-		<button class="info-button">Create Project</button>
-	</div>
-
-	<div class="project-container">
-		{#if projectData?.message}
-			{#each projectData.message as [id, title, description, creator_id, created_time] (id)}
-					<div class="project-item">
-						<h1 class="project-title">{title}</h1>	
-						<p class="project-description">{description}</p>
-						<a href="/project/{id}" class="project-button">Open</a>
-					</div>
-			{/each}
-		{/if}
+	<div class="main">
+	  <div class="content">
+		<div class="page-header">
+		  <div class="title-group">
+			<div><span class="title_span">Projects</span></div>
+			<div><span class="description_span">Open, compare, and create project workspaces</span></div>
+		  </div>
+		  <div class="create-project">
+			<div><span class="label_span">Create project</span></div>
+		  </div>
+		</div>
+		<div class="project-list">
+			{#if projectData?.message}
+				{#each projectData.message as [id, title, description, creator_id, created_time] (id)}
+					<Projectcard title={title} desc={description} project_id={id}/>
+				{/each}
+			{/if}
+		</div>
+	  </div>
 	</div>
 </div>
-
 <style>
-.project-container {
-	display: flex;
-	height: clamp(100vh, 100%);
-	padding-left: 47px;
-	padding-right: 47px;
-	padding-top: 40px;
-	padding-bottom: 40px;
-	background: white;
-	box-shadow: 0px 12px 32px rgba(20, 93, 72, 0.08);
-	border-radius: 16px;
-	outline: 1px #DDE9E2 solid;
-	outline-offset: -1px;
-	flex-direction: column;
-	align-items: center;
-	gap: 24px;
+#container {
+	width: 100vw;
+	height: 100%;
+	display:flex;
+	justify-content: center;
+	padding-left: 128px;
+	padding-right: 128px;
 }
-
-.project-item {
-	width: 100%;
-	padding: 24px;
-	box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-	border: 1px solid #00000066;
-	border-radius: 8px;
-	display:grid;
-	grid-template-rows: repeat(1, minmax(0,1fr));
-	grid-template-columns: minmax(0,2fr) minmax(0,1fr);
-	grid-auto-flow:row;
-}
-
-.project-title {
-	color: #102D29;
-  	font-size: 24px;
-  	font-family: Manrope;
-
-	grid-column:1;
-	grid-row: 1;
-}
-.project-description {
-	color: #012f2f;
-  	font-size: 14px;
-  	font-family: Manrope;
-	grid-column:1;
-	grid-row: 2;
-}
-
-.project-button {
-	align-items:end;
-	text-align:end;
-
-	justify-self: end;
-	grid-column:2;
-	grid-row: 1 / span 2;
-}
-
-.project-button{
-  background: #145D48;
-  height:52px;
-  width: 30%;
-  box-shadow: 0px 2px 4px rgba(20, 93, 72, 0.12);
-  border-radius: 10px;
-  justify-content: center;
-  align-items: center;
-  display: inline-flex;
-  margin-top: 12px;
-
-  color: white;
-  font-size: 15px;
+.title_span {
+  color: #102D29;
+  font-size: 44px;
   font-family: Manrope;
-  font-weight: 600;
-  line-height: 22px;
+  font-weight: 700;
+  line-height: 53px;
   word-wrap: break-word;
 }
-.project-button:hover{
-	background: #187a5e;
+
+.description_span {
+  color: #52645F;
+  font-size: 16px;
+  font-family: Manrope;
+  font-weight: 400;
+  line-height: 24px;
+  word-wrap: break-word;
+}
+
+.label_span {
+  color: white;
+  font-size: 14px;
+  font-family: Manrope;
+  font-weight: 600;
+  line-height: 20px;
+  word-wrap: break-word;
 }
 
 
-#container {
-	display: flex;
-	flex-direction: column;
-	width: 100vw;
-	gap:24px;
-	padding: 12px 124px;
+
+.title-group {
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 6px;
+  display: inline-flex;
+}
+
+.create-project {
+  padding-left: 18px;
+  padding-right: 18px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #145D48;
+  box-shadow: 0px 2px 4px rgba(20, 93, 72, 0.12);
+  overflow: hidden;
+  border-radius: 10px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
 
 
-}	
+.page-header {
+  align-self: stretch;
+  height: 94px;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+}
 
-.info-container {
-	width: 100%;
+
+.project-list {
 	display: grid;
-	grid-template-rows: repeat(1,minmax(0,1fr));
-	grid-template-columns:   minmax(0,2fr) minmax(0,1fr);
-	grid-auto-flow:row;
+	row-gap: 16px;
+	column-gap: 16px;
+	align-self: stretch;
+	grid-template-rows: repeat(2,minmax(0,1fr));
+	grid-template-columns: repeat(2,minmax(0,1fr));
+	grid-auto-flow: row;
 }
 
-.info-title {
-	color: #102D29;
-  	font-size: 32px;
-  	font-family: Manrope;
-	grid-column: 1;
-	grid-row: 1;
+.content {
+  align-self: stretch;
+  padding: 24px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 22px;
+  display: flex;
 }
 
-.info-description {
-	grid-column: 1;
-	grid-row: 2;
-}
-
-.info-button {
-	grid-column: 2;
-	grid-row: 1/ span 2;
-	align-items:end;
-	text-align:end;
+.main {
+  width: 100%;
+  align-self: stretch;
+  padding-bottom: 12px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
 }
 </style>
 
