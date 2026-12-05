@@ -39,4 +39,18 @@
   line-height: 18px;
   word-wrap: break-word;
 }
+.input-field {
+  color: #52645F;
+  align-self: stretch;
+  height: 48px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: #F5F9F7;
+  border-radius: 10px;
+  outline: 1px #DDE9E2 solid;
+  outline-offset: -1px;
+  justify-content: flex-start;
+  align-items: center;
+  display: inline-flex;
+}
 </style>

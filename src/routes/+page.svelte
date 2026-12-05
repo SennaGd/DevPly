@@ -1,17 +1,32 @@
 <script lang="ts">
 	import Item from "#lib/components/previewitem.svelte"
 	import ItemBox from "#lib/components/previewbox.svelte"
+    import { onMount } from "svelte";
+	import gsap from 'gsap'
+	import { TextPlugin } from "gsap/TextPlugin";
+	import { magnetic } from "#lib/animations/magnetic";
 
+	gsap.registerPlugin(TextPlugin);
+		
+	let title = "------";
+		onMount(() => {
+		gsap.to(".devply_span", {
+		  text: "DevPly", 
+		  duration: 0.5,
+		  ease: "in"
+		  
+		});
+	})
 </script>
 
 <div class="page-container">
-	<div class="devply"><span class="devply_span">DevPly</span></div>
+	<div class="devply"><span class="devply_span">{title}</span></div>
 
 		<span class="subtitle-style">
 			Plan projects, capture requirements, and organize tasks in one workspace.
 		</span>
   
-		<a href="/auth/register" class="signup_button frame-7">Sign up</a>
+		<a use:magnetic href="/auth/register" class="signup_button frame-7">Sign up</a>
 
   <div class="workspace-container">
     <div class="workspace-layout">
@@ -21,6 +36,7 @@
       </div>
 
       <div class="preview-workflow">
+
 		<!-- header title -->
 		<ItemBox title="Requirements">
 			<Item title="REQ-01"desc="Allow checkout without sign-in."/>
@@ -29,7 +45,7 @@
 		</ItemBox>
 
 
-		<ItemBox Tasks>
+		<ItemBox title="Tasks">
 			<Item title="TK-01 · Wireframe checkout flow" desc="Created by: Joe" />
 			<Item title="TK-02 · Validate payment API" desc="Owner: Backend" />
 			<Item title="TK-03 · Add order summary" desc="Owner: Frontend" />

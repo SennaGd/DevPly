@@ -6,7 +6,7 @@
 	<div class="frame_02">
 		<div><span class="requirements_01_span">{ title }</span></div>
 		<div class="frame_03">
-			<div><span class="f_span">{itemCount}</span></div>
+			<div><span class="f_span"></span></div>
 		</div>
 	</div>
 

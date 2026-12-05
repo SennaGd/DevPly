@@ -24,7 +24,8 @@ export async function loginRequest(payload: LoginPayload) {
 		}
 
 	} catch(err) {
-		console.log(err)
+		console.log("Error",err)
+
 		return {"Message":err}
 	}
 }
