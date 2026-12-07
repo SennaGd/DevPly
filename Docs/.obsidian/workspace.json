@@ -59,12 +59,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Gespreksverslagen/02_12_26_Gespreksverslag_Imholz.md",
+                "file": "(D.1) Testplan - DevPly.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "02_12_26_Gespreksverslag_Imholz"
+              "title": "(D.1) Testplan - DevPly"
             }
           },
           {
@@ -251,20 +251,23 @@
   },
   "active": "1583a2633ccce55b",
   "lastOpenFiles": [
-    "Gespreksverslagen/04_11_26_Gespreksverslag_Imholz.md",
+    "(E.1) Testcases - DevPly.md",
+    "(D.1) Testplan - DevPly.md",
+    "(A.1) Project Plan - DevPly.md",
+    "(A.1) Projectplan - DevPly.md",
+    "(B.1) Functioneel Ontwerp - DevPly.md",
+    "(F.1) Acceptatie testcases - DevPly.md",
+    "(C.1) Technisch Ontwerp - DevPly.md",
+    "(B.2) Wireframes - DevPly.md",
     "Gespreksverslagen/02_12_26_Gespreksverslag_Imholz.md",
+    "Gespreksverslagen/04_11_26_Gespreksverslag_Imholz.md",
     "Gespreksverslagen/23_11_26_Gespreksverslag_Imholz.md",
     "Gespreksverslagen/11_11_26_Gespreksverslag_Imholz.md",
     "Gespreksverslagen/Gespreksverslag Template 1.md",
-    "(C.1) Technisch Ontwerp - DevPly.md",
-    "(B.1) Functioneel Ontwerp - DevPly.md",
-    "(D.1) Testplan - DevPly.md",
     "Images/System architecture.png",
     "Images/DevPly_Use_Case.png",
     "Images/Database diagram.png",
     "Images/Activity diagram — Project platform.png",
-    "(B.2) Wireframes - DevPly.md",
-    "(A.1) Project Plan - DevPly.md",
     "Images/Wireframes/Wireframe — Create Account.png",
     "Images/Wireframes/Wireframe — Home.png",
     "Images/Wireframes/Wireframe — Project — Invite.png",
@@ -275,9 +278,7 @@
     "Images/Designs",
     "notes.md",
     "hier.md",
-    "(E.1) Testcases - DevPly.md",
     "notes.md~",
-    "(F.1) Acceptatie testcases - DevPly.md",
     "Testen",
     "Testen/Testrapporten",
     "Testen/Acceptatie testrapporten",
