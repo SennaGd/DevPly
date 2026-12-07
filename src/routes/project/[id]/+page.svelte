@@ -44,15 +44,26 @@
 		console.log(title, description)	
 	}
 	async function handleChangeState(itemTable: string, itemId: number, state: number) {
-		await changeState({
-			"project_id":project_id, "table":itemTable,  "item_id":itemId, "state":state
-		})
+		try {
+			await changeState({
+				"project_id":project_id, "table":itemTable,  "item_id":itemId, "state":state
+			})
+		} catch (err) {
+			console.error(err)
+			return
+		}
 
 		const updated = await fetchItems({"table":itemTable, "project_id":project_id})
-		if (!updated) return
-		if (itemTable === "requirements") requirements = updated
-		else if (itemTable === "tasks") tasks = updated
-		else if (itemTable === "tests") tests = updated
+		if (updated) {
+			if (itemTable === "requirements") requirements = updated
+			else if (itemTable === "tasks") tasks = updated
+			else if (itemTable === "tests") tests = updated
+		}
+
+		if (itemTable === "tasks") {
+			const updatedRequirements = await fetchItems({"table":"requirements", "project_id":project_id})
+			if (updatedRequirements) requirements = updatedRequirements
+		}
 	}
 
 </script>
@@ -77,10 +88,6 @@ project name: {project[1]}
 					V
 					{/if}
 				</div>
-
-				<button onclick={() => handleChangeState("requirements", requirement[0], requirement[4] == 0 ? 1 : 0)}>
-					Change State
-				</button>
 			</div>
 		{/each}
 	</div>

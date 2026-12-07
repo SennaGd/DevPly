@@ -21,7 +21,7 @@ function _page($$renderer, $$props) {
 			$$renderer.push(`<div>id: ${escape_html(requirement[0])}, requirement:${escape_html(requirement[2])}<br/> <div>completed: `);
 			if (requirement[4] == 0) $$renderer.push(`<!--[0-->X`);
 			else $$renderer.push(`<!--[-1-->V`);
-			$$renderer.push(`<!--]--></div> <button>Change State</button></div>`);
+			$$renderer.push(`<!--]--></div></div>`);
 		}
 		$$renderer.push(`<!--]--></div> <div><!--[-->`);
 		const each_array_1 = ensure_array_like(tasks);

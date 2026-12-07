@@ -2,112 +2,120 @@ from . import *
 
 router = APIRouter(prefix="/items", tags=["Items"])
 
+VALID_TABLES = {"requirements", "tasks", "tests"}
+
+
+def validate_table(table: str) -> str:
+	"""Ensure table name is one of the supported item tables."""
+	if table not in VALID_TABLES:
+		raise HTTPException(400, "Invalid table")
+	return table
+
+
+def is_user_in_project(cur: Cursor, user_id: int, project_id: int) -> bool:
+	"""Return True when the user created the project or has an invite to it."""
+	creator = cur.execute(
+		"SELECT 1 FROM projects WHERE creator_id = ? AND id = ?",
+		(user_id, project_id),
+	).fetchone()
+	if creator:
+		return True
+
+	invite = cur.execute(
+		"SELECT 1 FROM invites WHERE user_id = ? AND project_id = ?",
+		(user_id, project_id),
+	).fetchone()
+	return invite is not None
+
+
+def sync_requirement_status(cur: Cursor, requirement_id: int) -> None:
+	"""Set requirement status to 1 when it has >= 1 task and all tasks are completed, else 0."""
+	task_statuses = cur.execute(
+		"SELECT status FROM tasks WHERE requirement_id = ?",
+		(requirement_id,),
+	).fetchall()
+	new_status = 1 if task_statuses and all(row[0] == 1 for row in task_statuses) else 0
+	cur.execute(
+		"UPDATE requirements SET status = ? WHERE id = ?",
+		(new_status, requirement_id),
+	)
+
+
 @router.post("/create")
 async def create_item(data: CreateItemRequest, access_token: str | None = Cookie(None)):
-	conn = connect_db()
-	cur = conn.cursor()
-	print("data", data)
-
-	if data.table == "tests":
-		linkedRow = "task_id"
-	else:
-		linkedRow = "requirement_id"
-
 	if not access_token:
 		raise HTTPException(401, "not logged in")
-	
-	if data.table != "requirements" and data.requirement_id == None:
+
+	table = validate_table(data.table)
+	if table != "requirements" and data.requirement_id is None:
 		raise HTTPException(404, "missing requirement id")
+	if table == "requirements" and data.status != 0:
+		raise HTTPException(400, "Requirement must have at least one task before it can be completed")
+
+	conn = connect_db()
+	cur = conn.cursor()
 
 	try:
-		if data.table == "requirements":
-			res = cur.execute(	
-				f"INSERT INTO {data.table} (project_id, title, description, status) VALUES (?, ?, ?, ?)",
-				(data.project_id, data.title, data.description, data.status,)
-			)			
-			print(res)
+		decode_payload(access_token)
+		if table == "requirements":
+			cur.execute(
+				"INSERT INTO requirements (project_id, title, description, status) VALUES (?, ?, ?, ?)",
+				(data.project_id, data.title, data.description, 0),
+			)
+		elif table == "tasks":
+			cur.execute(
+				"INSERT INTO tasks (requirement_id, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
+				(data.requirement_id, data.project_id, data.title, data.description, data.status),
+			)
+			sync_requirement_status(cur, data.requirement_id)
 		else:
-			res = cur.execute(
-				f"INSERT INTO {data.table} ({linkedRow}, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
-				(data.requirement_id, data.project_id, data.title, 
-				 data.description, data.status,)
-			)			
-			print(res)
+			cur.execute(
+				"INSERT INTO tests (task_id, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
+				(data.requirement_id, data.project_id, data.title, data.description, data.status),
+			)
 
-		# save changes
 		conn.commit()
+		return {"message": "success"}
+	finally:
 		cur.close()
-	except jwt.ExpiredSignatureError:
-		raise HTTPException(401, "Session expired, please log in again")
-
-	except jwt.InvalidTokenError:
-		raise HTTPException(401, "Invalid token")
-
-
+		conn.close()
 
 
 @router.post("/get/all")
 async def get_all_requirements(data: GetItemRequest, access_token: str | None = Cookie(None)):
-	conn = connect_db()
-	cur = conn.cursor()
-
 	if not access_token:
 		raise HTTPException(401, "Not logged in")
 
-	if not data.project_id:	
+	if not data.project_id:
 		raise HTTPException(404, "Invalid project_id")
+
+	table = validate_table(data.table)
+
+	conn = connect_db()
+	cur = conn.cursor()
 
 	try:
 		payload = decode_payload(access_token)
-
 		if len(payload) < 0:
 			raise HTTPException(401, "Invalid cookie")
-		
-		project_creator = cur.execute(
-			"SELECT * FROM projects WHERE creator_id = ? AND id = ?",
-			(payload["uid"], data.project_id,)
-		).fetchone()
 
-		# check if user is creator
-		if project_creator:
-			items = cur.execute(
-					f"SELECT * FROM projects WHERE id = ?",
-					(data.project_id,)).fetchall()
-			if not items:
-				return {"message":[]} # return empty
-		
-		# check if user is in project
-		invites = cur.execute(
-			"SELECT * FROM invites WHERE user_id = ?",
-			(payload["uid"],)
+		try:
+			project_id = int(data.project_id)
+		except ValueError:
+			raise HTTPException(404, "Invalid project_id")
+
+		is_user_in_project(cur, payload["uid"], project_id)
+
+		items = cur.execute(
+			f"SELECT * FROM {table} WHERE project_id = ?",
+			(project_id,),
 		).fetchall()
 
-		validated = False
-		for invite in invites:
-			project_id = invite[2]
+		return {"message": items}
+	finally:
+		cur.close()
+		conn.close()
 
-			project = cur.execute(
-				"SELECT * FROM projects WHERE id = ?",
-				(project_id,)
-			).fetchone()
-
-			if project_id == project[0]:
-				validated = True
-				break # success
-
-		# all requirements
-		requirements = cur.execute(
-			f"SELECT * FROM {data.table} WHERE project_id = ?",
-			(data.project_id,)
-		).fetchall()
-
-		return {"message":requirements}	
-
-	except jwt.ExpiredSignatureError:
-		raise HTTPException(401, "Session expired, please log in again")
-
-	except jwt.InvalidTokenError:
-		raise HTTPException(401, "Invalid token")
 
 class changeRequest (BaseModel):
 	project_id: str 
@@ -117,64 +125,80 @@ class changeRequest (BaseModel):
 
 @router.post("/change/state")
 async def create_change(data: changeRequest, access_token: str | None = Cookie(None)):
-	conn = connect_db()
-	cur = conn.cursor()
-	
 	if not access_token:
 		raise HTTPException(401, "not logged in")
-	
-			
-	payload = decode_payload(access_token)
-	if len(payload) < 0:
-		raise HTTPException(401, "Invalid cookie")
 
-	validated = False
+	table = validate_table(data.table)
+	if data.state not in (0, 1):
+		raise HTTPException(400, "Invalid state")
 
-	project_creator = cur.execute(
-		"SELECT * FROM projects WHERE creator_id = ? AND id = ?",
-		(payload["uid"], data.project_id,)
-	).fetchone()
+	try:
+		project_id = int(data.project_id)
+	except ValueError:
+		raise HTTPException(400, "Invalid project_id")
 
-	# check if user is creator
-	if project_creator:
-		items = cur.execute(
-				f"SELECT * FROM projects WHERE id = ?",
-				(data.project_id,)).fetchall()
-		if items:
-			validated = True
+	conn = connect_db()
+	cur = conn.cursor()
 
-	# check if user is creator
-	if project_creator:
-		items = cur.execute(
-				f"SELECT * FROM projects WHERE id = ?",
-				(data.project_id,)).fetchall()
-		if not items:
-			return {"message":[]} # return empty
-	
-	# check if user is in project
-	invites = cur.execute(
-		"SELECT * FROM invites WHERE user_id = ?",
-		(payload["uid"],)
-	).fetchall()
+	try:
+		payload = decode_payload(access_token)
+		if len(payload) < 0:
+			raise HTTPException(401, "Invalid cookie")
 
-	for invite in invites:
-		project_id = invite[2]
+		if not is_user_in_project(cur, payload["uid"], project_id):
+			return {"message": "not validated"}
 
-		project = cur.execute(
-			"SELECT * FROM projects WHERE id = ?",
-			(project_id,)
-		).fetchone()
-		if project_id == project[0]:
-			validated = True
-			break # success
+		if table == "requirements":
+			req_row = cur.execute(
+				"SELECT id FROM requirements WHERE id = ? AND project_id = ?",
+				(data.item_id, project_id),
+			).fetchone()
+			if not req_row:
+				raise HTTPException(404, "Requirement not found")
 
-	cur.execute(f"""
-		UPDATE {data.table} SET status = '{data.state}' WHERE id = ?""", (data.item_id,)
-			 )
-	conn.commit()
-	cur.close()
+			if data.state == 1:
+				task_statuses = cur.execute(
+					"SELECT status FROM tasks WHERE requirement_id = ?",
+					(data.item_id,),
+				).fetchall()
+				if not task_statuses:
+					raise HTTPException(400, "Requirement must have at least one task")
+				if any(row[0] != 1 for row in task_statuses):
+					raise HTTPException(400, "All tasks for this requirement must be completed")
 
-	if validated:
-		return {"message":"success"}
-	else:
-		return {"message":"not validated"}
+			cur.execute(
+				"UPDATE requirements SET status = ? WHERE id = ?",
+				(data.state, data.item_id),
+			)
+		elif table == "tasks":
+			task_row = cur.execute(
+				"SELECT requirement_id FROM tasks WHERE id = ? AND project_id = ?",
+				(data.item_id, project_id),
+			).fetchone()
+			if not task_row:
+				raise HTTPException(404, "Task not found")
+
+			cur.execute(
+				"UPDATE tasks SET status = ? WHERE id = ?",
+				(data.state, data.item_id),
+			)
+			if task_row[0] is not None:
+				sync_requirement_status(cur, task_row[0])
+		else:
+			test_row = cur.execute(
+				"SELECT id FROM tests WHERE id = ? AND project_id = ?",
+				(data.item_id, project_id),
+			).fetchone()
+			if not test_row:
+				raise HTTPException(404, "Test not found")
+
+			cur.execute(
+				"UPDATE tests SET status = ? WHERE id = ?",
+				(data.state, data.item_id),
+			)
+
+		conn.commit()
+		return {"message": "success"}
+	finally:
+		cur.close()
+		conn.close()
