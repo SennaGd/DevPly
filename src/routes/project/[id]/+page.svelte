@@ -2,8 +2,9 @@
 	import { fetchProject } from "#lib/utils/projects/fetch_project.ts"
 	import { fetchItems } from "#lib/utils/projects/fetch_items.ts"
     import { createItem } from "#lib/utils/projects/create_items.js";
-import { onMount } from "svelte";
+	import { onMount } from "svelte";
 	import { page } from "$app/state"
+    import { changeState } from "#lib/utils/projects/change_item_state.ts";
 
 	// create item form components
 	let title = $state("")
@@ -19,6 +20,7 @@ import { onMount } from "svelte";
 	let tests = $state([])
 
 	let table = $state("")
+	
 	onMount(async () => { 
 		let data = await fetchProject({"project_id":project_id})
 		if (!data) { console.log("project could not be fetched") }
@@ -41,6 +43,11 @@ import { onMount } from "svelte";
 		await createItem({"table":table, "project_id":project_id, "title":title, "description":description, "status":0, "requirement_id":requirement_id})
 		console.log(title, description)	
 	}
+	async function handleChangeState(itemId: number, state: number) {
+		await changeState({
+			"project_id":project_id, "table":table,  "item_id":itemId, "state":state
+		})
+	}
 
 </script>
 
@@ -55,7 +62,7 @@ project name: {project[1]}
 <div class="items-container">
 	<div>
 		{#each requirements as requirement}
-			requirement:{requirement[2]}<br/>
+			id: {requirement[0]}, requirement:{requirement[2]}<br/>
 			<div>completed: 
 				{#if requirement[4] == 0}
 				X 
@@ -68,13 +75,15 @@ project name: {project[1]}
 
 	<div>
 		{#each tasks as task}
-			task:{task[2]}<br/>
-			<div>Completed: {#if task[5] == 0}
-				X 
-			{:else}
-				V
-			{/if}</div>
-		{/each}
+			<div>
+				id: {task[0]}, task: {task[2]}<br />
+				<div>Completed: {task[5] == 0 ? "X" : "V"}</div>
+
+				<button onclick={() => handleChangeState(task[0], task[5] == 0 ? 1 : 0)}>
+					Change State
+				</button>
+			</div>	
+	{/each}
 	</div>
 
 	<div>
@@ -85,6 +94,7 @@ project name: {project[1]}
 			{:else}
 				V
 			{/if}</div>
+
 		{/each}
 	</div>
 </div>
@@ -110,7 +120,6 @@ project name: {project[1]}
 		Requirement Id<br/>
 		<input bind:value={requirement_id} required type="text"/>
 	</label><br/>
-
 	<input type="submit" value="Create {table}"/>
 </form>
 
@@ -119,6 +128,7 @@ project name: {project[1]}
 		display: flex;
 		width: 100vw;
 		flex-direction: row;
+		gap:128px;
 	}
 
 </style>
