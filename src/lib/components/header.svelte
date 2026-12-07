@@ -1,5 +1,16 @@
 <script lang="ts">
+    import { getUser } from "#lib/utils/user/get_user_info.ts";
 	import { page } from "$app/state"
+    import { onMount } from "svelte";
+	
+	let loggedIn = $state(false)
+	onMount(async () => {
+		const res = await getUser()
+		if (!res) {}
+		else {loggedIn=true}
+		console.log(loggedIn)
+	})
+
 </script>
 <div class="header-fresh-teal">
   <div class="left">
@@ -10,6 +21,7 @@
       </div>
       <a href="/"><span class="brandname_span">DevPly</span></a>
     </div>
+	{#if loggedIn == false}
     <div class="primarynav">
         <a class="inactivebutton" 
 		class:activebutton={page.url.pathname === "/"}
@@ -20,6 +32,19 @@
 		class:activebutton={page.url.pathname === "/about"}
 		href="/about"><span class="about_span">About</span></a>
     </div>
+	{:else}
+
+    <div class="primarynav">
+		 <a class="inactivebutton" 
+		class:activebutton={page.url.pathname === "/"}
+
+		href="/"><span class="home_span">Home</span></a>
+        <a class="inactivebutton" 
+
+		class:activebutton={page.url.pathname === "/dashboard"}
+		href="/dashboard"><span class="about_span">Projects</span></a>
+	</div>
+	{/if}
   </div>
   <div class="right">
       <a class="signinbutton" href="/auth/login"><span class="signin_span">Sign in</span></a>

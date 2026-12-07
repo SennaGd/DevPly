@@ -48,13 +48,13 @@ CREATE TABLE tasks (
 
 CREATE TABLE tests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    task_id int,
     project_id int,
+	requirement_id int
     title varchar(255),
     description text,
     status int,
 
-    FOREIGN KEY (task_id) REFERENCES tasks(id),
+    FOREIGN KEY (requirement_id) REFERENCES requirements(id)
     FOREIGN KEY (project_id) REFERENCES projects(id)
 );
 
