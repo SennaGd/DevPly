@@ -1,14 +1,19 @@
 <script lang="ts">
     import { getUser } from "#lib/utils/user/get_user_info.ts";
 	import { page } from "$app/state"
-    import { onMount } from "svelte";
-	
+    import { onMount, setContext } from "svelte";
+    import { writable } from "svelte/store";
+
+	let loginState = writable(false)
 	let loggedIn = $state(false)
+	let data = $state([]) 
 	onMount(async () => {
 		const res = await getUser()
 		if (!res) {}
-		else {loggedIn=true}
-		console.log(loggedIn)
+		else {
+			loggedIn=true; 
+			data = await res.json()
+		}
 	})
 
 </script>
@@ -47,8 +52,15 @@
 	{/if}
   </div>
   <div class="right">
+
+	{#if loggedIn == false}
       <a class="signinbutton" href="/auth/login"><span class="signin_span">Sign in</span></a>
       <a class="signupbutton" href="/auth/register"><span class="signup_span">Sign up</span></a>
+	{:else}
+      <a class="signinbutton" href="/account"><span class="signin_span">Account</span></a>
+	  <div>{data?.username}</div>
+
+	{/if}
   </div>
 </div>
 

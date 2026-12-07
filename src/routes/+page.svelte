@@ -1,22 +1,31 @@
 <script lang="ts">
 	import Item from "#lib/components/previewitem.svelte"
 	import ItemBox from "#lib/components/previewbox.svelte"
-    import { onMount } from "svelte";
+    import { onMount } from "svelte"
 	import gsap from 'gsap'
-	import { TextPlugin } from "gsap/TextPlugin";
-	import { magnetic } from "#lib/animations/magnetic";
+	import { TextPlugin } from "gsap/TextPlugin"
+	import { magnetic } from "#lib/animations/magnetic"
+    import { getUser } from "#lib/utils/user/get_user_info.ts"
 
-	gsap.registerPlugin(TextPlugin);
+	gsap.registerPlugin(TextPlugin)
 		
+	let loggedIn = $state(false)
 	let title = "------";
-		onMount(() => {
+
+	onMount(async () => {
 		gsap.to(".devply_span", {
 		  text: "DevPly", 
 		  duration: 0.5,
 		  ease: "in"
-		  
 		});
+
+		  
+		const res = await getUser()
+		if (res) {
+			loggedIn=true
+		}
 	})
+	
 </script>
 
 <div class="page-container">
@@ -25,8 +34,11 @@
 		<span class="subtitle-style">
 			Plan projects, capture requirements, and organize tasks in one workspace.
 		</span>
-  
-		<a use:magnetic href="/auth/register" class="signup_button frame-7">Sign up</a>
+		{#if loggedIn == false}
+			<a use:magnetic href="/auth/register" class="signup_button frame-7">Sign up</a>
+		{:else}
+			<a use:magnetic href="/dashboard" class="signup_button frame-7">Projects</a>
+		{/if}
 
   <div class="workspace-container">
     <div class="workspace-layout">

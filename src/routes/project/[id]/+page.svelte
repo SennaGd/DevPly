@@ -21,13 +21,9 @@ import { onMount } from "svelte";
 	let table = $state("")
 	onMount(async () => { 
 		let data = await fetchProject({"project_id":project_id})
-		if (!data) {
-			console.log("project could not be fetched")	
-		} else {
-			project = data.message
-		}
+		if (!data) { console.log("project could not be fetched") }
+		else { project = data.message }
 
-		console.log(project_id)
 		// fetching project requirements
 		requirements = await fetchItems({"table":"requirements", "project_id":project_id})
 		console.log("requirements",requirements)
@@ -42,15 +38,10 @@ import { onMount } from "svelte";
 	} )
 
 	async function handleCreateItem()	{
-
 		await createItem({"table":table, "project_id":project_id, "title":title, "description":description, "status":0, "requirement_id":requirement_id})
 		console.log(title, description)	
 	}
 
-	async function handleFetchRequirements(event: SubmitEvent) {
-		event.preventDefault()
-
-	}
 </script>
 
 
@@ -58,11 +49,45 @@ project name: {project[1]}
 
 <h1>Requirements</h1><br/>
 
-{#each requirements as requirement}
-	<div>{requirement[2]}  </div>
-{/each}
 
 <br/><br/>
+
+<div class="items-container">
+	<div>
+		{#each requirements as requirement}
+			requirement:{requirement[2]}<br/>
+			<div>completed: 
+				{#if requirement[4] == 0}
+				X 
+				{:else}
+				V
+				{/if}
+			</div>
+		{/each}
+	</div>
+
+	<div>
+		{#each tasks as task}
+			task:{task[2]}<br/>
+			<div>Completed: {#if task[5] == 0}
+				X 
+			{:else}
+				V
+			{/if}</div>
+		{/each}
+	</div>
+
+	<div>
+		{#each tests as test}
+			test:{test[2]}<br/>
+			<div>Completed: {#if test[5] == 0}
+				X 
+			{:else}
+				V
+			{/if}</div>
+		{/each}
+	</div>
+</div>
 
 <div>Selected table: {table}</div>
 <form onsubmit={handleCreateItem}>
@@ -89,3 +114,11 @@ project name: {project[1]}
 	<input type="submit" value="Create {table}"/>
 </form>
 
+<style>
+	.items-container {
+		display: flex;
+		width: 100vw;
+		flex-direction: row;
+	}
+
+</style>

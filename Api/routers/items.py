@@ -71,11 +71,9 @@ async def get_all_requirements(data: GetItemRequest, access_token: str | None = 
 		# check if user is creator
 		if project_creator:
 			items = cur.execute(
-					f"SELECT * FROM projects WHERE project_id = ?",
+					f"SELECT * FROM projects WHERE id = ?",
 					(data.project_id,)).fetchall()
-			if items:
-				return {"message":items}
-			else:
+			if not items:
 				return {"message":[]} # return empty
 		
 		# check if user is in project
