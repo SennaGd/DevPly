@@ -1,0 +1,229 @@
+{
+  ".svelte-kit/generated/build/env/config.js": {
+    "file": "env.js",
+    "name": "env",
+    "src": ".svelte-kit/generated/build/env/config.js",
+    "isEntry": true
+  },
+  "_fetch.js": {
+    "file": "chunks/fetch.js",
+    "name": "fetch"
+  },
+  "_functions.js": {
+    "file": "chunks/functions.js",
+    "name": "functions",
+    "imports": [
+      "_server-errors.js"
+    ]
+  },
+  "_get_user_info.js": {
+    "file": "chunks/get_user_info.js",
+    "name": "get_user_info",
+    "imports": [
+      "_fetch.js"
+    ]
+  },
+  "_index-server.js": {
+    "file": "chunks/index-server.js",
+    "name": "index-server",
+    "imports": [
+      "_server.js"
+    ]
+  },
+  "_inputfield.EKRFQyjv.css": {
+    "file": "_app/immutable/assets/inputfield.EKRFQyjv.css",
+    "src": "_inputfield.EKRFQyjv.css"
+  },
+  "_inputfield.js": {
+    "file": "chunks/inputfield.js",
+    "name": "inputfield",
+    "imports": [
+      "_server.js"
+    ],
+    "css": [
+      "_app/immutable/assets/inputfield.EKRFQyjv.css"
+    ]
+  },
+  "_internal.js": {
+    "file": "chunks/internal.js",
+    "name": "internal",
+    "imports": [
+      "_server-errors.js",
+      "_functions.js"
+    ]
+  },
+  "_navigation.js": {
+    "file": "chunks/navigation.js",
+    "name": "navigation",
+    "imports": [
+      "_functions.js"
+    ]
+  },
+  "_server-errors.js": {
+    "file": "chunks/server-errors.js",
+    "name": "server-errors"
+  },
+  "_server.js": {
+    "file": "chunks/server.js",
+    "name": "server"
+  },
+  "_state.js": {
+    "file": "chunks/state.js",
+    "name": "state",
+    "imports": [
+      "_index-server.js",
+      "_server.js",
+      "_server-errors.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+    "file": "remote-entry.js",
+    "name": "remote-entry",
+    "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "isEntry": true,
+    "imports": [
+      "_server-errors.js",
+      "_internal.js",
+      "_functions.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/components/error.svelte": {
+    "file": "entries/fallbacks/error.svelte.js",
+    "name": "entries/fallbacks/error.svelte",
+    "src": "node_modules/@sveltejs/kit/src/runtime/components/error.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_state.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+    "file": "index.js",
+    "name": "index",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "isEntry": true,
+    "imports": [
+      "_internal.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@sveltejs/kit/src/runtime/server/instance.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/instance.js": {
+    "file": "chunks/instance.js",
+    "name": "instance",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/instance.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_functions.js",
+      "_internal.js",
+      "_server-errors.js",
+      ".svelte-kit/generated/build/env/config.js",
+      "_server.js",
+      "_navigation.js"
+    ]
+  },
+  "src/routes/+layout.svelte": {
+    "file": "entries/pages/_layout.svelte.js",
+    "name": "entries/pages/_layout.svelte",
+    "src": "src/routes/+layout.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_get_user_info.js",
+      "_state.js",
+      "_index-server.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_layout.B82eqcEq.css"
+    ]
+  },
+  "src/routes/+page.svelte": {
+    "file": "entries/pages/_page.svelte.js",
+    "name": "entries/pages/_page.svelte",
+    "src": "src/routes/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_index-server.js",
+      "_get_user_info.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.Co4sFZKe.css"
+    ]
+  },
+  "src/routes/auth/login/+page.svelte": {
+    "file": "entries/pages/auth/login/_page.svelte.js",
+    "name": "entries/pages/auth/login/_page.svelte",
+    "src": "src/routes/auth/login/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_navigation.js",
+      "_inputfield.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.CYsPxtjN.css"
+    ]
+  },
+  "src/routes/auth/register/+page.svelte": {
+    "file": "entries/pages/auth/register/_page.svelte.js",
+    "name": "entries/pages/auth/register/_page.svelte",
+    "src": "src/routes/auth/register/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_navigation.js",
+      "_inputfield.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.DNdR-8ky.css"
+    ]
+  },
+  "src/routes/dashboard/+page.svelte": {
+    "file": "entries/pages/dashboard/_page.svelte.js",
+    "name": "entries/pages/dashboard/_page.svelte",
+    "src": "src/routes/dashboard/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_index-server.js",
+      "_fetch.js",
+      "_get_user_info.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.squ-c4XD.css"
+    ]
+  },
+  "src/routes/dashboard/+page.ts": {
+    "file": "entries/pages/dashboard/_page.ts.js",
+    "name": "entries/pages/dashboard/_page.ts",
+    "src": "src/routes/dashboard/+page.ts",
+    "isEntry": true
+  },
+  "src/routes/project/+page.svelte": {
+    "file": "entries/pages/project/_page.svelte.js",
+    "name": "entries/pages/project/_page.svelte",
+    "src": "src/routes/project/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_navigation.js"
+    ]
+  },
+  "src/routes/project/[id]/+page.svelte": {
+    "file": "entries/pages/project/_id_/_page.svelte.js",
+    "name": "entries/pages/project/_id_/_page.svelte",
+    "src": "src/routes/project/[id]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_fetch.js",
+      "_index-server.js",
+      "_state.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.gnhJ3Xpg.css"
+    ]
+  }
+}

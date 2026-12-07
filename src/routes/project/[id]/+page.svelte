@@ -43,10 +43,16 @@
 		await createItem({"table":table, "project_id":project_id, "title":title, "description":description, "status":0, "requirement_id":requirement_id})
 		console.log(title, description)	
 	}
-	async function handleChangeState(itemId: number, state: number) {
+	async function handleChangeState(itemTable: string, itemId: number, state: number) {
 		await changeState({
-			"project_id":project_id, "table":table,  "item_id":itemId, "state":state
+			"project_id":project_id, "table":itemTable,  "item_id":itemId, "state":state
 		})
+
+		const updated = await fetchItems({"table":itemTable, "project_id":project_id})
+		if (!updated) return
+		if (itemTable === "requirements") requirements = updated
+		else if (itemTable === "tasks") tasks = updated
+		else if (itemTable === "tests") tests = updated
 	}
 
 </script>
@@ -62,13 +68,19 @@ project name: {project[1]}
 <div class="items-container">
 	<div>
 		{#each requirements as requirement}
-			id: {requirement[0]}, requirement:{requirement[2]}<br/>
-			<div>completed: 
-				{#if requirement[4] == 0}
-				X 
-				{:else}
-				V
-				{/if}
+			<div>
+				id: {requirement[0]}, requirement:{requirement[2]}<br/>
+				<div>completed: 
+					{#if requirement[4] == 0}
+					X 
+					{:else}
+					V
+					{/if}
+				</div>
+
+				<button onclick={() => handleChangeState("requirements", requirement[0], requirement[4] == 0 ? 1 : 0)}>
+					Change State
+				</button>
 			</div>
 		{/each}
 	</div>
@@ -79,7 +91,7 @@ project name: {project[1]}
 				id: {task[0]}, task: {task[2]}<br />
 				<div>Completed: {task[5] == 0 ? "X" : "V"}</div>
 
-				<button onclick={() => handleChangeState(task[0], task[5] == 0 ? 1 : 0)}>
+				<button onclick={() => handleChangeState("tasks", task[0], task[5] == 0 ? 1 : 0)}>
 					Change State
 				</button>
 			</div>	
@@ -88,13 +100,18 @@ project name: {project[1]}
 
 	<div>
 		{#each tests as test}
-			test:{test[2]}<br/>
-			<div>Completed: {#if test[5] == 0}
-				X 
-			{:else}
-				V
-			{/if}</div>
+			<div>
+				test:{test[2]}<br/>
+				<div>Completed: {#if test[5] == 0}
+					X 
+				{:else}
+					V
+				{/if}</div>
 
+				<button onclick={() => handleChangeState("tests", test[0], test[5] == 0 ? 1 : 0)}>
+					Change State
+				</button>
+			</div>
 		{/each}
 	</div>
 </div>

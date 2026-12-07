@@ -1,0 +1,1 @@
+async function e(e,t=`GET`,n=!1,r){let i=n?`include`:`same-origin`;return fetch(`http://localhost:8000`+e,{method:t,headers:{"Content-Type":`application/json`},credentials:i,...r&&t.toUpperCase()!==`GET`?{body:JSON.stringify(r)}:{}})}export{e as t};

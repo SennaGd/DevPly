@@ -1,0 +1,1 @@
+import{H as e,U as t}from"../chunks/BrzcN5y4.js";import{t as n}from"../chunks/H5cW_Njw.js";function r(r,i){t(i,!0),n(`/dashboard`),e()}export{r as component};

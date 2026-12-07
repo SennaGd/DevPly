@@ -1,0 +1,1 @@
+import{t as e}from"./DxzDhL6S.js";async function t(){try{let t=await e(`/users/info`,`GET`,!0);if(t.ok)return t}catch{return console.log(`Request failed`),null}}export{t};
