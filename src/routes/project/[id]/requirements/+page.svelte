@@ -12,12 +12,7 @@
 	<Projectheader project_id={project_id}/>
 	<Projectnavigation project_id={project_id}/>	
 	<div class="cardContainer">
-		<ProjectBigCard id="1" title="exterminate your mother" description="your mom is an imposter who is hired by Frank Aukema. He is a very evil person who likes to eat poop" status=1/>
-		<ProjectBigCard id="1" title="exterminate your mother" description="your mom is an imposter who is hired by Frank Aukema. He is a very evil person who likes to eat poop" status=1/>
-		<ProjectBigCard id="1" title="exterminate your mother" description="your mom is an imposter who is hired by Frank Aukema. He is a very evil person who likes to eat poop" status=1/>
-		<ProjectBigCard id="1" title="exterminate your mother" description="your mom is an imposter who is hired by Frank Aukema. He is a very evil person who likes to eat poop" status=1/>
-		<ProjectBigCard id="1" title="exterminate your mother" description="your mom is an imposter who is hired by Frank Aukema. He is a very evil person who likes to eat poop" status=1/>
-		<ProjectBigCard id="1" title="exterminate your mother" description="your mom is an imposter who is hired by Frank Aukema. He is a very evil person who likes to eat poop" status=1/>
+		<ProjectBigCard id="1" title="this is a title" description="your mom is an imposter who is hired by Frank Aukema. " status=1/>
 	</div>
 </div>
 
@@ -36,7 +31,7 @@
 }
 .cardContainer {
 display: flex;
-padding: 32px;
+padding: 20px 128px;
 flex-direction: column;
 align-items: flex-start;
 gap: 24px;

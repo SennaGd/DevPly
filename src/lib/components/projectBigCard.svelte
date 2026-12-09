@@ -1,5 +1,5 @@
 <script>
- let {id, title, description, status} = $props()
+ let {id, title, description, status=false} = $props()
 </script>
 <div class="container">
   <div class="id-container">
@@ -10,13 +10,13 @@
     <span class="item-description">{description}</span>
   </div>
 
-  {#if status == "0"}	
-	unchecked
-  <div class="checkbox"></div>
-  {:else}
+
+  {#if status}
 	checked
-  <div class="checkbox"></div>
+  {:else}
+	unchecked 
   {/if}
+	<input class="checkbox" type="checkbox" bind:checked={status} />
 </div>
 
 <style>
@@ -48,9 +48,8 @@
 }
 
 .checkbox {
-  width: 20px;
-  height: 20px;
-  background: white;
+  width: 24px;
+  height: 24px;
   border-radius: 4px;
   border: 1.50px #708580 solid;
 }
@@ -80,10 +79,7 @@
 
 .container {
   align-self: stretch;
-  padding-left: 20px;
-  padding-right: 20px;
-  padding-top: 18px;
-  padding-bottom: 18px;
+  padding: 18px 20px;
   background: white;
   overflow: hidden;
   border-radius: 12px;
