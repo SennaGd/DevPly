@@ -6,5 +6,10 @@
 		"src/routes/dashboard/+page.ts"
 	],
 	"/project": [],
-	"/project/[id]": []
+	"/project/[id]": [],
+	"/project/[id]/dependencies": [],
+	"/project/[id]/invites": [],
+	"/project/[id]/requirements": [],
+	"/project/[id]/tasks": [],
+	"/project/[id]/tests": []
 }

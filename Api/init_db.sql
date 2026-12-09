@@ -69,15 +69,31 @@ CREATE TABLE invites (
 	FOREIGN KEY (project_id) REFERENCES projects(id)
 );
 
+
+
+-- Creating default user
 INSERT INTO roles (role) VALUES ('admin'), ('manager'), ('developer'), ('tester');
 INSERT INTO users (username, email, password, created_at, role_id) 
 VALUES ('dev', 'dev@ply.to', '123456', CURRENT_TIMESTAMP, 1);
 
 INSERT INTO users (username, email, password, created_at, role_id) 
-VALUES ('test', 'test@mail.to', '123456', CURRENT_TIMESTAMP, 1);
+VALUES ('dev2', 'dev@ply2.to', '123456', CURRENT_TIMESTAMP, 1);
 
+
+-- creating poject under userId 1 -> "dev"
 INSERT INTO projects (title, description, creator_id, created_at)
 VALUES ('invite project', 'testing if multiple users are in project', 1, CURRENT_TIMESTAMP);
 
+-- invite for userId 2 -> "dev2" as joined
 INSERT INTO invites (user_id, project_id, status, joined_at)
 VALUES (2, 1, 'joined', CURRENT_TIMESTAMP);
+
+
+-- requirements for projectId 1 -> invite project
+INSERT INTO requirements (project_id, title, description, status) 
+VALUES (1, 'requirement 1', 'description', 1);
+
+
+-- task for requirementId 1 -> requirement 1
+INSERT INTO tasks (project_id, requirement_id, title, description, status)
+VALUES (1, 1, 'task 1', 'description', 1);

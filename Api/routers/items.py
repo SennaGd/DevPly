@@ -6,14 +6,14 @@ VALID_TABLES = {"requirements", "tasks", "tests"}
 
 
 def validate_table(table: str) -> str:
-	"""Ensure table name is one of the supported item tables."""
+	#Ensure table name is one of the supported item tables.
 	if table not in VALID_TABLES:
 		raise HTTPException(400, "Invalid table")
 	return table
 
 
 def is_user_in_project(cur: Cursor, user_id: int, project_id: int) -> bool:
-	"""Return True when the user created the project or has an invite to it."""
+	# Return True when the user created the project or has an invite to it.
 	creator = cur.execute(
 		"SELECT 1 FROM projects WHERE creator_id = ? AND id = ?",
 		(user_id, project_id),
@@ -29,7 +29,7 @@ def is_user_in_project(cur: Cursor, user_id: int, project_id: int) -> bool:
 
 
 def sync_requirement_status(cur: Cursor, requirement_id: int) -> None:
-	"""Set requirement status to 1 when it has >= 1 task and all tasks are completed, else 0."""
+	# Set requirement status to 1 when it has >= 1 task and all tasks are completed, else 0.
 	task_statuses = cur.execute(
 		"SELECT status FROM tasks WHERE requirement_id = ?",
 		(requirement_id,),
@@ -70,7 +70,7 @@ async def create_item(data: CreateItemRequest, access_token: str | None = Cookie
 			sync_requirement_status(cur, data.requirement_id)
 		else:
 			cur.execute(
-				"INSERT INTO tests (task_id, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
+				"INSERT INTO tests (requirement_id, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
 				(data.requirement_id, data.project_id, data.title, data.description, data.status),
 			)
 

@@ -8,7 +8,12 @@ export const nodes = [
 	() => import('./nodes/4'),
 	() => import('./nodes/5'),
 	() => import('./nodes/6'),
-	() => import('./nodes/7')
+	() => import('./nodes/7'),
+	() => import('./nodes/8'),
+	() => import('./nodes/9'),
+	() => import('./nodes/10'),
+	() => import('./nodes/11'),
+	() => import('./nodes/12')
 ];
 
 export const server_loads = [];
@@ -19,7 +24,12 @@ export const dictionary = {
 		"/auth/register": [4],
 		"/dashboard": [5],
 		"/project": [6],
-		"/project/[id]": [7]
+		"/project/[id]": [7],
+		"/project/[id]/dependencies": [8],
+		"/project/[id]/invites": [9],
+		"/project/[id]/requirements": [10],
+		"/project/[id]/tasks": [11],
+		"/project/[id]/tests": [12]
 	};
 
 export const hooks = {

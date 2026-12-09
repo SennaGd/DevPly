@@ -57,14 +57,12 @@
             "id": "1583a2633ccce55b",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "(D.1) Testplan - DevPly.md",
-                "mode": "source",
-                "source": false
+                "file": "Gespreksverslagen/09_12_26_Gespreksverslag_Imholz.pdf"
               },
-              "icon": "lucide-file",
-              "title": "(D.1) Testplan - DevPly"
+              "icon": "lucide-file-text",
+              "title": "09_12_26_Gespreksverslag_Imholz"
             }
           },
           {
