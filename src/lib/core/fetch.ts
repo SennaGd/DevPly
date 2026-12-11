@@ -2,6 +2,7 @@ export async function fetch_request(addr: string, method: string = "GET", creden
 	let url = "http://localhost:8000"
 		
 	let credentials_ = credentials ? "include" : "same-origin"
+	console.log(addr, method, credentials, body)
 	return fetch(url+addr, {
 		method: method,
 		headers: { "Content-Type" : "application/json" },

@@ -12,7 +12,7 @@
 	<Projectheader project_id={project_id}/>
 	<Projectnavigation project_id={project_id}/>	
 	<div class="cardContainer">
-		<ProjectBigCard id="1" title="this is a title" description="your mom is an imposter who is hired by Frank Aukema. " status=1 />
+		<ProjectBigCard project_id={project_id} table="requirements" id="1" title="this is a title" description="your mom is an imposter who is hired by Frank Aukema. " status=1 />
 	</div>
 </div>
 

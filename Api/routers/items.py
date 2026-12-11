@@ -208,6 +208,7 @@ class FetchItemRequest(BaseModel):
 	project_id: str
 	table:		str
 	item_id:	str
+	get_table:	str | None
 
 
 # returns True if user is in project 
@@ -252,7 +253,12 @@ async def fetch_one_project(data: FetchItemRequest, access_token: str | None = C
 		print(userId)	
 		validated = validate_project_user(project_id, userId, conn)
 
-		if validated:
+		if validated and data.get_table:
+			return {"message":cur.execute(
+				f"SELECT {data.get_table} FROM {data.table} WHERE id = ?", 
+				(data.item_id,)
+			).fetchone()}
+		elif validated and data.get_table == None:
 			return {"message":cur.execute(
 				f"SELECT * FROM {data.table} WHERE id = ?", 
 				(data.item_id,)

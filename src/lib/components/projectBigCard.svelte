@@ -1,19 +1,43 @@
 <script>
-    import { fetchItems } from "#lib/utils/projects/fetch_items.ts";
-    import { page } from "$app/state";
+    import { changeState } from "#lib/utils/projects/change_item_state.ts";
+    import { fetchItem } from "#lib/utils/projects/fetch_one_item.ts";
+    import { onMount } from "svelte";
 
-	let {id, title, description } = $props()
+	let {id, title, description, project_id, table } = $props()
 	let state= $state(false)
-	
+	let prevstate = $state(false)	
+
+	onMount(async () => {
+		console.log(project_id, table, id)
+		const item = await fetchItem({project_id, table, "item_id":id, get_table:"status"})
+		console.log("item",item)
+
+		if (item) {
+			if ( item[0] == 0 ) 
+			{ prevstate = false } 
+			else 
+			{ prevstate = true }
+		}
+		
+		console.log(state)
+	})
 
 
 	// fetching current state of item
 
 
 
-	function hello() {
+	async function hello() {
+		let newstate = 0
 		state = !state; // switch bool
+		if (prevstate) {newstate = 1}
 
+		await changeState({
+			project_id, table, 
+			"item_id":id, 
+			"state":newstate
+		}) 
+		
 		console.log(state)
 	}
 </script>
@@ -26,13 +50,7 @@
     <span class="item-description">{description}</span>
   </div>
 
-
-  {#if state}
-	checked
-  {:else}
-	unchecked 
-  {/if}
-	<input class="checkbox" type="checkbox" onchange={hello} />
+	<input class="checkbox" type="checkbox" bind:checked={prevstate} onchange={hello} />
 </div>
 
 <style>
