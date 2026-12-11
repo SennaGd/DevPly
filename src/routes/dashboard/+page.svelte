@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { createProject } from "#lib/utils/projects/create_project.ts"
 	import { getProjects } from "#lib/utils/projects/fetch_projects.ts"
     import { getUser } from '#lib/utils/user/get_user_info.ts';
 	import { fetchInvites } from '#lib/utils/invites/fetch_invites.ts';
@@ -178,37 +177,3 @@
 </style>
 
 
-<!--
-<div>
-	<p>Your username is '<b>{username}</b>' </p>
-	<br/>
-
-	<h1>invites</h1>
-	{#each invites as [id, user_id, project_id, status, joined_at] (id)}	
-		
-		{status}{id}
-	{/each}
-
-	<form onsubmit={handleCreateProject}>
-		<input bind:value={title} required type="text"/><br/>
-		<input bind:value={desc} required type="text"/><br/>
-
-		<input type="submit"/>
-
-	</form>
-
-	<br/><br/>
-	<h1>Projects</h1>
-	{#if projectData?.message}
-		{#each projectData.message as [id, title, description, creator_id, created_time] (id)}
-			<div>
-				<h3>Project: {title}</h3>
-				<p>Description: {description}</p>
-				<small>Created by user {creator_id} at {created_time}</small>
-				<a href="/project/{id}">{title}</a>
-			</div>
-		{/each}
-	{/if}
-</div>
-
--->

@@ -1,4 +1,4 @@
-<script>
+<script lang='ts'>
     import { changeState } from "#lib/utils/projects/change_item_state.ts";
     import { fetchItem } from "#lib/utils/projects/fetch_one_item.ts";
     import { onMount } from "svelte";
@@ -17,7 +17,7 @@
 		console.log(project_id, table, id)
 		const item = await fetchItem({project_id, table, "item_id":id, get_table:"status"})
 		console.log("item",item)
-
+		
 		if (item) {
 			if ( item[0] == 0 ) 
 			{ prevstate = false } 
@@ -25,29 +25,27 @@
 			{ prevstate = true }
 		}
 		
+	console.log(table ,"invites")
 		console.log(state)
 	})
 
 
 	// fetching current state of item
-
-
-
 	async function hello() {
 		let newstate = 0
 		state = !state; // switch bool
 		if (prevstate) {newstate = 1}
-
+		console.log(newstate)
 		let change_state = await changeState({
 			project_id, table, 
 			"item_id":id, 
 			"state":newstate
 		}) 
-			
+		console.log(change_state)
 		if (!change_state) {
 			prevstate = false
 			message = "complete all tasks first!"
-		} else {}
+		} 
 	}
 </script>
 <div class="container">

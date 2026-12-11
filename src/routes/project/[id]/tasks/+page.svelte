@@ -1,4 +1,4 @@
-<script>
+<script lang='ts'>
     import ProjectBigCard from "#lib/components/projectBigCard.svelte";
     import Projectheader from "#lib/components/projectheader.svelte";
     import Projectnavigation from "#lib/components/projectnavigation.svelte";
@@ -9,9 +9,11 @@
 
 	let project_id = $derived(page.params.projectId ?? page.params.id ?? "")
 	let tasks = $state([])
+	let requirements = $state([])
 
 	onMount(async () => {
 		tasks = await fetchItems({"table":"tasks", "project_id":project_id})
+		console.log("requirements",requirements)
 	})
 	
 </script>
@@ -22,7 +24,7 @@
 	<Projectnavigation project_id={project_id}/>	
 	<div class="cardContainer">
 		{#each tasks as task}
-			<ProjectBigCard project_id={project_id} table="tasks" id="1" title={task[3]} description={task[4]}  />
+			<ProjectBigCard id={task[0]} project_id={project_id} table="tasks" title={task[3]} description={task[4]}  />
 		{/each}
 	</div>
 </div>

@@ -14,6 +14,8 @@ export async function fetchItem(payload: fetchItemPayload) {
 		const res = await fetch_request("/items/get/one", "POST", true, payload)	
 		if (!res) { return }
 
+		console.log("payload",payload);
+		
 		const data = await res.json()
 		if (data) {
 			return data.message

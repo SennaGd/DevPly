@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { fetchProject } from "#lib/utils/projects/fetch_project.ts"
 	import { fetchItems } from "#lib/utils/projects/fetch_items.ts"
-    import { createItem } from "#lib/utils/projects/create_items.js";
 	import { onMount } from "svelte";
 	import { page } from "$app/state"
     import { changeState } from "#lib/utils/projects/change_item_state.ts";
@@ -11,10 +10,6 @@
     import Projectnavigation from "#lib/components/projectnavigation.svelte";
 
 	// create item form components
-	let title = $state("")
-	let description= $state("")
-	let requirement_id = $state(0)
-
 	let project = $state([]) // project info
 	let project_id = $derived(page.params.projectId ?? page.params.id ?? "")
 
@@ -23,7 +18,6 @@
 	let tasks = $state([])
 	let tests = $state([])
 
-	let table = $state("")
 	
 	onMount(async () => { 
 		let data = await fetchProject({"project_id":project_id})
@@ -43,10 +37,6 @@
 		console.log("tests",tests)
 	} )
 
-	async function handleCreateItem()	{
-		await createItem({"table":table, "project_id":project_id, "title":title, "description":description, "status":0, "requirement_id":requirement_id})
-		console.log(title, description)	
-	}
 	async function handleChangeState(itemTable: string, itemId: number, state: number) {
 		try {
 			await changeState({
@@ -434,37 +424,4 @@ project name: {project[1]}
 	</div>
 </div>
 
-<div>Selected table: {table}</div>
-<form onsubmit={handleCreateItem}>
-	<select name="table" bind:value={table}>
-	  <option value="requirements">Requirement</option>
-	  <option value="tasks">Task</option>
-	  <option value="tests">Test</option>
-	</select>
-	<br/>
-	<label>
-		{table} Title<br/>
-		<input bind:value={title} required type="text"/>
-	</label><br/>
-	
-	<label>
-		Description<br/>
-		<input bind:value={description} required type="text"/>
-	</label><br/>
-	<label>
-		Requirement Id<br/>
-		<input bind:value={requirement_id} required type="text"/>
-	</label><br/>
-	<input type="submit" value="Create {table}"/>
-</form>
-
-<style>
-	.items-container {
-		display: flex;
-		width: 100vw;
-		flex-direction: row;
-		gap:128px;
-	}
-
-</style>
 -->

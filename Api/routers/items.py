@@ -133,28 +133,31 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 		raise HTTPException(400, "Invalid state")
 
 	try:
-		project_id = int(data.project_id)
+		project_id = data.project_id
 	except ValueError:
 		raise HTTPException(400, "Invalid project_id")
 
 	conn = connect_db()
 	cur = conn.cursor()
-
+	print(data)
 	try:
 		payload = decode_payload(access_token)
 		if len(payload) < 0:
 			raise HTTPException(401, "Invalid cookie")
 
-		if not is_user_in_project(cur, payload["uid"], project_id):
+		if not is_user_in_project(cur, payload["uid"], int(data.project_id)):
 			return {"message": "not validated"}
 
 		if table == "requirements":
+			print(data, project_id)
 			req_row = cur.execute(
 				"SELECT id FROM requirements WHERE id = ? AND project_id = ?",
 				(data.item_id, project_id),
+
 			).fetchone()
+			print(data.item_id, project_id)
 			if not req_row:
-				raise HTTPException(404, "Requirement not found")
+				raise HTTPException(406, "Requirement not found")
 
 			if data.state == 1:
 				task_statuses = cur.execute(
@@ -171,10 +174,12 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 				(data.state, data.item_id),
 			)
 		elif table == "tasks":
+			print(data.item_id, project_id)
 			task_row = cur.execute(
 				"SELECT requirement_id FROM tasks WHERE id = ? AND project_id = ?",
 				(data.item_id, project_id),
 			).fetchone()
+			print(task_row)
 			if not task_row:
 				raise HTTPException(404, "Task not found")
 
@@ -207,9 +212,8 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 class FetchItemRequest(BaseModel):
 	project_id: str
 	table:		str
-	item_id:	str
+	item_id:	int	
 	get_table:	str | None
-
 
 # returns True if user is in project 
 def validate_project_user(project_id: str, user_id: str, conn: Connection):

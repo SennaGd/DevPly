@@ -22,7 +22,7 @@
 	<Projectnavigation project_id={project_id}/>	
 	<div class="cardContainer">
 		{#each tests as test}
-			<ProjectBigCard project_id={project_id} table="tests" id="1" title={test[2]} description={test[3]}  />
+			<ProjectBigCard project_id={project_id} table="tests1" id={test[0]} title={test[2]} description={test[3]}  />
 		{/each}
 	</div>
 </div>
