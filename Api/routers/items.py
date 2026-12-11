@@ -206,9 +206,8 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 
 class FetchItemRequest(BaseModel):
 	project_id: str
-	user_id:	str
 	table:		str
-	state:		bool	 # also take "0" | "1"
+	item_id:	str
 
 
 # returns True if user is in project 
@@ -251,12 +250,12 @@ async def fetch_one_project(data: FetchItemRequest, access_token: str | None = C
 		if data.project_id != None:
 			project_id = data.project_id
 		print(userId)	
-		validated = validate_project_user(project_id, data.user_id, conn)
+		validated = validate_project_user(project_id, userId, conn)
 
 		if validated:
 			return {"message":cur.execute(
-				"SELECT * FROM projects WHERE id = ?", 
-				(data.project_id,)
+				f"SELECT * FROM {data.table} WHERE id = ?", 
+				(data.item_id,)
 			).fetchone()}
 		else:
 			return {"message":"No access"}
