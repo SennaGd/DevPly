@@ -6,7 +6,7 @@
 	let {id, title, description, project_id, table } = $props()
 	let state= $state(false)
 	let prevstate = $state(false)	
-
+	let message = $state("complete "+table.slice(0, -1))
 	onMount(async () => {
 		console.log(project_id, table, id)
 		const item = await fetchItem({project_id, table, "item_id":id, get_table:"status"})
@@ -32,28 +32,45 @@
 		state = !state; // switch bool
 		if (prevstate) {newstate = 1}
 
-		await changeState({
+		let change_state = await changeState({
 			project_id, table, 
 			"item_id":id, 
 			"state":newstate
 		}) 
-		
-		console.log(state)
+			
+		if (!change_state) {
+			prevstate = false
+			message = "complete all tasks first!"
+		} else {}
 	}
 </script>
 <div class="container">
-  <div class="id-container">
-    <span class="id-test ">{id}</span>
-  </div>
-  <div class="item-info-container">
-    <span class="item-title">{title}</span>
-    <span class="item-description">{description}</span>
-  </div>
-
-	<input class="checkbox" type="checkbox" bind:checked={prevstate} onchange={hello} />
+    <div class="id-container">
+		<span class="id-test ">{id}</span>
+    </div>
+    <div class="item-info-container">
+		<span class="item-title">{title}</span>
+      	<span class="item-description">{description}</span>
+    </div>
+	<div class="checkbox-container">
+		<p class="message">{message}</p>
+		<input class="checkbox" type="checkbox" bind:checked={prevstate} onchange={hello} />
+	</div>
 </div>
 
 <style>
+.checkbox-container {
+	display: flex;
+	flex-direction:column;
+	align-items:end;
+	gap:8px;
+}
+
+.message {
+	color: #708580;
+	font-family: ManRope;
+	font-size: 0.75rem;
+}
 .id-test  {
   color: #52645F;
   font-size: 12px;

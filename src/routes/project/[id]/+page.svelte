@@ -5,7 +5,6 @@
 	import { onMount } from "svelte";
 	import { page } from "$app/state"
     import { changeState } from "#lib/utils/projects/change_item_state.ts";
-    import Projectcard from "#lib/components/projectcard.svelte";
     import Cardlist from "#lib/components/cardlist.svelte";
     import Carditem from "#lib/components/carditem.svelte";
     import Projectheader from "#lib/components/projectheader.svelte";

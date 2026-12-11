@@ -13,11 +13,11 @@ export async function changeState(payload: changeStatePayload) {
 	)
 
 	if (!res) {
-		return null
+		return false 
 	}
 	const data = await res.json().catch(() => ({}))
 	if (!res.ok) {
-		throw new Error(typeof data?.detail === "string" ? data.detail : "Could not change state")
+		return false
 	}
 	return data.message
 

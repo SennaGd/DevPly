@@ -2,9 +2,18 @@
     import ProjectBigCard from "#lib/components/projectBigCard.svelte";
     import Projectheader from "#lib/components/projectheader.svelte";
     import Projectnavigation from "#lib/components/projectnavigation.svelte";
+
+    import { fetchItems } from "#lib/utils/projects/fetch_items.ts";
 	import { page } from "$app/state"
+    import { onMount } from "svelte";
 
 	let project_id = $derived(page.params.projectId ?? page.params.id ?? "")
+	let requirements = $state([])
+
+	onMount(async () => {
+		requirements = await fetchItems({"table":"requirements", "project_id":project_id})
+	})
+	
 </script>
 
 
@@ -12,7 +21,9 @@
 	<Projectheader project_id={project_id}/>
 	<Projectnavigation project_id={project_id}/>	
 	<div class="cardContainer">
-		<ProjectBigCard project_id={project_id} table="requirements" id="1" title="this is a title" description="your mom is an imposter who is hired by Frank Aukema. " status=1 />
+		{#each requirements as requirement}
+			<ProjectBigCard project_id={project_id} table="requirements" id="1" title={requirement[2]} description={requirement[3]}  />
+		{/each}
 	</div>
 </div>
 
