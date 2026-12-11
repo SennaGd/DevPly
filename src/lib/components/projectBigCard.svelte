@@ -6,7 +6,13 @@
 	let {id, title, description, project_id, table } = $props()
 	let state= $state(false)
 	let prevstate = $state(false)	
-	let message = $state("complete "+table.slice(0, -1))
+	let message = $state("")
+	if (table != "invites") {
+		message = "complete "+table.slice(0, -1)
+	} else {
+		message = "accept invite"
+	}
+
 	onMount(async () => {
 		console.log(project_id, table, id)
 		const item = await fetchItem({project_id, table, "item_id":id, get_table:"status"})

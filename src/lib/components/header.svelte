@@ -42,12 +42,15 @@
     <div class="primarynav">
 		 <a class="inactivebutton" 
 		class:activebutton={page.url.pathname === "/"}
-
 		href="/"><span class="home_span">Home</span></a>
-        <a class="inactivebutton" 
 
+        <a class="inactivebutton" 
 		class:activebutton={page.url.pathname === "/dashboard"}
 		href="/dashboard"><span class="about_span">Projects</span></a>
+
+        <a class="inactivebutton" 
+		class:activebutton={page.url.pathname === "/invites"}
+		href="/invites"><span class="about_span">Invites</span></a>
 	</div>
 	{/if}
   </div>

@@ -5,8 +5,11 @@
 	"/dashboard": [
 		"src/routes/dashboard/+page.ts"
 	],
+	"/invites": [],
 	"/project": [],
+	"/project/create": [],
 	"/project/[id]": [],
+	"/project/[id]/create": [],
 	"/project/[id]/dependencies": [],
 	"/project/[id]/invites": [],
 	"/project/[id]/requirements": [],

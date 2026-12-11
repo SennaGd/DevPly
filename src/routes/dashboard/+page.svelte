@@ -26,6 +26,7 @@
 			projectData = await res.json()
 			console.log(projectData)
 		}
+
 	}
 
 	let username = $state("")
@@ -33,16 +34,6 @@
 
 	
 	// variables from form
-	let title= $state("")
-	let desc= $state("")
-	async function handleCreateProject(event: SubmitEvent) {
-		event.preventDefault()
-		if (userId != 0) {
-			await createProject({ title:title, description:desc,creator_id:userId })
-			handleFetchProjects()
-		}
-	}
-
 	onMount(async () => {
 		let res = await getUser()
 		if ( res && res.ok) {
@@ -69,7 +60,7 @@
 			<div><span class="description_span">Open, compare, and create project workspaces</span></div>
 		  </div>
 		  <div class="create-project">
-			<div><span class="label_span">Create project</span></div>
+			<a href="project/create" class="label_span">Create project</a>
 		  </div>
 		</div>
 		<div class="project-list">
