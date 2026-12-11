@@ -202,3 +202,67 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 	finally:
 		cur.close()
 		conn.close()
+
+
+class FetchItemRequest(BaseModel):
+	project_id: str
+	user_id:	str
+	table:		str
+	state:		bool	 # also take "0" | "1"
+
+
+# returns True if user is in project 
+def validate_project_user(project_id: str, user_id: str, conn: Connection):
+	if not conn:
+		return False
+	
+	cur = conn.cursor()
+
+	creator = cur.execute("SELECT * FROM projects WHERE creator_id=?", (user_id,)).fetchall()
+	if creator: 
+		print(creator)
+		print("creator")
+		return True # return true if user is creator
+		
+
+	invited = cur.execute(
+			"SELECT * FROM invites WHERE user_id = ? AND status = 'joined' AND project_id = ?",
+			(user_id, project_id,)
+	).fetchone()
+
+	if invited:
+		print("invited")
+		print(invited)
+		return True
+
+	return False
+
+@router.post("/get/one")
+async def fetch_one_project(data: FetchItemRequest, access_token: str | None = Cookie(None)):
+	conn = connect_db()
+	cur = conn.cursor()
+
+	if not access_token:
+		raise HTTPException(status_code=401, detail="Not logged in")
+
+	try:
+		payload = decode_payload(access_token)
+		userId = payload["uid"]
+		if data.project_id != None:
+			project_id = data.project_id
+		print(userId)	
+		validated = validate_project_user(project_id, data.user_id, conn)
+
+		if validated:
+			return {"message":cur.execute(
+				"SELECT * FROM projects WHERE id = ?", 
+				(data.project_id,)
+			).fetchone()}
+		else:
+			return {"message":"No access"}
+
+	except jwt.ExpiredSignatureError:
+		raise HTTPException(401, "Session expired, please log in again")
+
+	except jwt.InvalidTokenError:
+		raise HTTPException(401, "Invalid token")

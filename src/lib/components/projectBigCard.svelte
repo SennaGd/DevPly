@@ -1,5 +1,21 @@
 <script>
- let {id, title, description, status=false} = $props()
+    import { fetchItems } from "#lib/utils/projects/fetch_items.ts";
+    import { page } from "$app/state";
+
+	let {id, title, description } = $props()
+	let state= $state(false)
+	
+
+
+	// fetching current state of item
+
+
+
+	function hello() {
+		state = !state; // switch bool
+
+		console.log(state)
+	}
 </script>
 <div class="container">
   <div class="id-container">
@@ -11,12 +27,12 @@
   </div>
 
 
-  {#if status}
+  {#if state}
 	checked
   {:else}
 	unchecked 
   {/if}
-	<input class="checkbox" type="checkbox" bind:checked={status} />
+	<input class="checkbox" type="checkbox" onchange={hello} />
 </div>
 
 <style>
