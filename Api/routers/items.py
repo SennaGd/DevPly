@@ -29,12 +29,21 @@ def is_user_in_project(cur: Cursor, user_id: int, project_id: int) -> bool:
 
 
 def sync_requirement_status(cur: Cursor, requirement_id: int) -> None:
-	# Set requirement status to 1 when it has >= 1 task and all tasks are completed, else 0.
+	# Set requirement status to 1 when it has tasks and tests, all completed, else 0.
 	task_statuses = cur.execute(
 		"SELECT status FROM tasks WHERE requirement_id = ?",
 		(requirement_id,),
 	).fetchall()
-	new_status = 1 if task_statuses and all(row[0] == 1 for row in task_statuses) else 0
+	test_statuses = cur.execute(
+		"SELECT status FROM tests WHERE requirement_id = ?",
+		(requirement_id,),
+	).fetchall()
+	new_status = 1 if (
+		task_statuses
+		and all(row[0] == 1 for row in task_statuses)
+		and test_statuses
+		and all(row[0] == 1 for row in test_statuses)
+	) else 0
 	cur.execute(
 		"UPDATE requirements SET status = ? WHERE id = ?",
 		(new_status, requirement_id),
@@ -73,6 +82,7 @@ async def create_item(data: CreateItemRequest, access_token: str | None = Cookie
 				"INSERT INTO tests (requirement_id, project_id, title, description, status) VALUES (?, ?, ?, ?, ?)",
 				(data.requirement_id, data.project_id, data.title, data.description, data.status),
 			)
+			sync_requirement_status(cur, data.requirement_id)
 
 		conn.commit()
 		return {"message": "success"}
@@ -168,6 +178,14 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 					raise HTTPException(400, "Requirement must have at least one task")
 				if any(row[0] != 1 for row in task_statuses):
 					raise HTTPException(400, "All tasks for this requirement must be completed")
+				test_statuses = cur.execute(
+					"SELECT status FROM tests WHERE requirement_id = ?",
+					(data.item_id,),
+				).fetchall()
+				if not test_statuses:
+					raise HTTPException(400, "Requirement must have at least one test")
+				if any(row[0] != 1 for row in test_statuses):
+					raise HTTPException(400, "All tests for this requirement must be completed")
 
 			cur.execute(
 				"UPDATE requirements SET status = ? WHERE id = ?",
@@ -191,7 +209,7 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 				sync_requirement_status(cur, task_row[0])
 		else:
 			test_row = cur.execute(
-				"SELECT id FROM tests WHERE id = ? AND project_id = ?",
+				"SELECT requirement_id FROM tests WHERE id = ? AND project_id = ?",
 				(data.item_id, project_id),
 			).fetchone()
 			if not test_row:
@@ -201,6 +219,8 @@ async def create_change(data: changeRequest, access_token: str | None = Cookie(N
 				"UPDATE tests SET status = ? WHERE id = ?",
 				(data.state, data.item_id),
 			)
+			if test_row[0] is not None:
+				sync_requirement_status(cur, test_row[0])
 
 		conn.commit()
 		return {"message": "success"}
@@ -254,7 +274,6 @@ async def fetch_one_project(data: FetchItemRequest, access_token: str | None = C
 		userId = payload["uid"]
 		if data.project_id != None:
 			project_id = data.project_id
-		print(userId)	
 		validated = validate_project_user(project_id, userId, conn)
 
 		if validated and data.get_table:
