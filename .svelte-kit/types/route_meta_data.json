@@ -6,12 +6,15 @@
 		"src/routes/dashboard/+page.ts"
 	],
 	"/invites": [],
-	"/project": [],
+	"/project": [
+		"src/routes/project/+page.ts"
+	],
 	"/project/create": [],
 	"/project/[id]": [],
 	"/project/[id]/create": [],
 	"/project/[id]/dependencies": [],
 	"/project/[id]/invites": [],
+	"/project/[id]/mcp": [],
 	"/project/[id]/requirements": [],
 	"/project/[id]/tasks": [],
 	"/project/[id]/tests": []

@@ -1,11 +1,12 @@
 <script>
+    import { fetchItems } from "#lib/utils/projects/fetch_items.ts";
+	import { page } from "$app/state"
+    import { onMount } from "svelte";
+
     import ProjectBigCard from "#lib/components/projectBigCard.svelte";
     import Projectheader from "#lib/components/projectheader.svelte";
     import Projectnavigation from "#lib/components/projectnavigation.svelte";
 
-    import { fetchItems } from "#lib/utils/projects/fetch_items.ts";
-	import { page } from "$app/state"
-    import { onMount } from "svelte";
 
 	let project_id = $derived(page.params.projectId ?? page.params.id ?? "")
 	let tests = $state([])
@@ -22,7 +23,7 @@
 	<Projectnavigation project_id={project_id}/>	
 	<div class="cardContainer">
 		{#each tests as test}
-			<ProjectBigCard project_id={project_id} table="tests1" id={test[0]} title={test[2]} description={test[3]}  />
+			<ProjectBigCard project_id={project_id} table="tests" id={test[0]} title={test[2]} description={test[3]}  />
 		{/each}
 	</div>
 </div>

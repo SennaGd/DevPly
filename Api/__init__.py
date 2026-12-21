@@ -1,13 +1,14 @@
 # encoding, decoding
 import jwt, os
 from datetime import datetime, timedelta, timezone 
-
+from fastapi_mcp import FastApiMCP, AuthConfig
 # fastapi stuff
 from fastapi import (
 	FastAPI, 
 	HTTPException, 
 	Response, 
 	Cookie,
+	Depends,
 )
 from fastapi.middleware.cors import CORSMiddleware
 
