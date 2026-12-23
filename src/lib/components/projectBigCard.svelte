@@ -133,6 +133,7 @@
 }
 
 .container {
+	margin:auto;
   align-self: stretch;
   padding: 18px 20px;
   background: white;

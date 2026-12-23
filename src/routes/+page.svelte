@@ -4,6 +4,7 @@
     import { onMount } from "svelte"
 	import gsap from 'gsap'
 	import { TextPlugin } from "gsap/TextPlugin"
+
 	import { magnetic } from "#lib/animations/magnetic"
     import { getUser } from "#lib/utils/user/get_user_info.ts"
 

@@ -1,5 +1,4 @@
 
-from utils.codec import decode_payload
 from . import *
 
 app = FastAPI()
@@ -23,7 +22,7 @@ app.include_router(requirementRouter)
 app.include_router(itemRouter)
 
 @app.get("/api/projects/{project_id}/requirements", operation_id="get_project_requirements")
-async def get_requirements(project_id: str, payload: dict = Depends(decode_payload)):
+async def get_requirements(project_id: str):
 	"""Fetches all requirements from a project, retrieves the "id", "title", "status" from a requirement"""
 	conn = connect_db()
 	try:
@@ -41,7 +40,7 @@ async def get_requirements(project_id: str, payload: dict = Depends(decode_paylo
 	]
 
 @app.get("/api/projects/{project_id}/tasks", operation_id="get_project_tasks")
-async def get_tasks(project_id: str, payload: dict = Depends(decode_payload)):
+async def get_tasks(project_id: str):
 	"""Fetches all tasks from a project, retrieves the "id", "title", "status" and "requirement_id" from a requirement"""
 	conn = connect_db()
 	try:
@@ -65,8 +64,5 @@ mcp = FastApiMCP(
 		"get_project_requirements",
 		"get_project_tasks",
 	],
-	auth_config=AuthConfig(
-		dependencies=[Depends(decode_payload)],
-	),
 )
 mcp.mount_http()

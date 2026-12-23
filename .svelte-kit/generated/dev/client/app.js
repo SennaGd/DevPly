@@ -30,7 +30,7 @@ export const dictionary = {
 		"/invites": [6],
 		"/project": [7],
 		"/project/create": [16],
-		"/project/[id]": [8],
+		"/project/[id]": [~8],
 		"/project/[id]/create": [9],
 		"/project/[id]/dependencies": [10],
 		"/project/[id]/invites": [11],

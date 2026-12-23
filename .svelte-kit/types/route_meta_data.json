@@ -10,7 +10,9 @@
 		"src/routes/project/+page.ts"
 	],
 	"/project/create": [],
-	"/project/[id]": [],
+	"/project/[id]": [
+		"src/routes/project/[id]/+page.server.ts"
+	],
 	"/project/[id]/create": [],
 	"/project/[id]/dependencies": [],
 	"/project/[id]/invites": [],

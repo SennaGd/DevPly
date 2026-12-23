@@ -44,6 +44,10 @@
 }
 .cardContainer {
 display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 padding: 20px 128px;
 flex-direction: column;
 align-items: flex-start;

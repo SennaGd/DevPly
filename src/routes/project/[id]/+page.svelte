@@ -12,6 +12,9 @@
     import Projectheader from "#lib/components/projectheader.svelte"
     import Projectnavigation from "#lib/components/projectnavigation.svelte"
 
+	import { enhance } from '$app/forms';
+	let { form } = $props();
+
 	// create item form components
 	let project = $state([]) // project info
 	let project_id = $derived(page.params.projectId ?? page.params.id ?? "")
@@ -46,6 +49,16 @@
 	<!-- project info -->
 	<Projectheader project_id={project_id}/>
 	<Projectnavigation project_id={project_id}/>	
+	
+
+	<form method="POST" use:enhance>
+		<input type="text" name="prompt" placeholder="Ask something..." />
+		<input type="submit" value="Send" />
+	</form>
+
+	{#if form?.reply}
+		<p>{form.reply}</p>
+	{/if}
 
 
 	<div class="content">
